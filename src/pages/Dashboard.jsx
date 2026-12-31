@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Download, ArrowRight, Code, Link, ExternalLink, 
-  LayoutGrid, ListFilter, Sparkles, Eye, ArrowUpRight, CheckCircle,
+  LayoutGrid, ListFilter, Sparkles, Eye, Play, ArrowUpRight, CheckCircle,
   Mail, Calendar, Send, ShieldCheck, Clock, Zap, TrendingUp, Check,
   Plus, Users, Target, DollarSign, Timer, BarChart3, Calculator, X,
   HelpCircle, MessageSquareQuote, FolderGit2, BookOpen, Terminal, 
@@ -13,6 +13,8 @@ import { useNavigate } from 'react-router-dom';
 import Loader from '../components/Loader';
 import CompetencyRadar from '../components/CompetencyRadar';
 import ProjectModal from '../components/ProjectModal';
+import InteractiveArchitecture from '../components/InteractiveArchitecture';
+import { hasDemo } from '../components/ProjectDemo';
 import { allProjects, projectCategories } from '../data/projectsData';
 import { allBlogs } from '../data/blogsData';
 
@@ -33,66 +35,66 @@ const staggerContainer = {
 
 const defaultServices = [
   {
-    title: "SME Web Services & Custom Web Dashboards",
-    tier: "Offer A • Web Engineering",
-    badge: "Built for SMEs Worldwide",
+    title: "Agent-Built Web App",
+    tier: "Offer A • Agentic Delivery",
+    badge: "Built with AI Agents",
     price: "$950 – $2,400",
     period: "project-based",
-    desc: "Bespoke, high-converting modern websites and interactive live web dashboards built specifically for small-to-medium businesses globally.",
+    desc: "A complete web app built with AI coding agents under my direction. I write the rules and the plan, check each step, and ship the result.",
     timeframe: "Delivered in 7 to 14 business days",
     deliverables: [
-      "Custom responsive business website or client portal built with modern web tech (React, Vite, fast CDN)",
-      "Interactive live web dashboard embedding real-time operational metrics and sales telemetry",
-      "Mobile-first, SEO-optimized architecture with automated lead capture & CRM contact routing",
-      "Admin CMS / database connection for seamless metric updates without touching code"
+      "Working app on a live URL: React / Vite frontend, Supabase database and login",
+      "AI coding workflow with a written skill file, small steps and a check for each step",
+      "Source code on your GitHub with a clear history and README",
+      "SEO basics: sitemap, robots.txt and llms.txt"
     ],
-    ctaText: "Build Your Web Service",
+    ctaText: "Plan Your App",
     featured: true
   },
   {
-    title: "Rapid BI & Analytics Audit",
-    tier: "Offer B • Quick Win",
-    badge: "3-5 Days Turnaround",
-    price: "$450 – $750",
-    period: "fixed fee",
-    desc: "Uncover hidden reporting bottlenecks, eliminate tracking discrepancies, and receive an actionable architecture blueprint.",
-    timeframe: "Delivered in 3 to 5 business days",
+    title: "In-App Assistant with Tools & Actions",
+    tier: "Offer B • Assistant",
+    badge: "Assistant with Tools",
+    price: "$700 – $1,800",
+    period: "project-based",
+    desc: "Add an assistant to your product or team app. It reads your data, sends alerts and runs actions from chat. I use rules or a large language model, whichever fits.",
+    timeframe: "Delivered in 1 to 2 weeks",
     deliverables: [
-      "Full audit of ad platforms (Meta, Google), GA4, CRM, and Excel reporting models",
-      "Root cause diagnosis of attribution, ROAS, and CAC calculation discrepancies",
-      "Fixed-scope technical recommendation report & recommended BI dashboard schema"
+      "Assistant panel inside your app: questions, briefs, alerts and action buttons",
+      "Tools that read your own data and run safe actions, such as mute, assign or open a record",
+      "Honest design: rule-based when an LLM is not needed, with the limits written down"
     ],
-    ctaText: "Request Audit",
+    ctaText: "Add an Assistant",
     featured: false
   },
   {
-    title: "Custom Power BI & Data Pipeline",
-    tier: "Offer C • Core BI Engagement",
-    badge: "Most Popular",
+    title: "LLM App with Grounded RAG",
+    tier: "Offer C • LLM & RAG",
+    badge: "Grounded Answers",
     price: "$1,200 – $2,800",
     period: "project-based",
-    desc: "Consolidate scattered data sources into automated, client-ready Power BI dashboards that refresh without manual intervention.",
+    desc: "A search and question-answering app that answers only from your records. Built with edge functions, a search step and strict context limits.",
     timeframe: "Delivered in 2 to 3 weeks",
     deliverables: [
-      "Automated multi-channel data ingestion & normalization pipeline (SQL / Python / Power Query)",
-      "Executive KPI dashboard + deep-dive operational and cohort analysis views",
-      "Interactive Loom video documentation, staff training, and 30-day post-delivery hypercare"
+      "Your rows or documents loaded into Supabase with a search index",
+      "Grounded answers with sources and a clear 'not in the records' fallback",
+      "Edge functions, prompt limits and a test set to check answer quality"
     ],
-    ctaText: "Discuss Your Dashboard",
+    ctaText: "Discuss Your LLM App",
     featured: false
   },
   {
-    title: "Fractional Analytics & Web Partner",
-    tier: "Offer D • Advisory Retainer",
+    title: "AI-Assisted Dashboard & Reporting",
+    tier: "Offer D • Data & BI Retainer",
     badge: "Dedicated Partner",
     price: "$800 – $1,600",
     period: "per month",
-    desc: "Ongoing decision support, web dashboard maintenance, reporting automation, and custom deep-dive analysis without full-time employee overhead.",
+    desc: "Ongoing dashboards, reporting automation and assistants on top of your data, with AI agents doing the heavy work under my review.",
     timeframe: "Month-to-month flexibility • 10-20 hrs/mo",
     deliverables: [
-      "Bi-weekly executive KPI reviews & proactive growth bottleneck identification",
-      "Continuous web dashboard and data model maintenance, new platform connectors, and metric updates",
-      "Priority response on ad-hoc analytical queries and board/investor presentation decks"
+      "Executive KPI dashboard and monthly reports that refresh without manual work",
+      "Assistant helpers: briefs, anomaly alerts and plain-language summaries",
+      "Priority response on data questions and board or investor decks"
     ],
     ctaText: "Explore Partnership",
     featured: false
@@ -170,27 +172,27 @@ const Dashboard = ({ theme }) => {
   const navigate = useNavigate();
   const [siteData, setSiteData] = React.useState({
     hero: { 
-      badge: 'Web Services & Analytics Consultant for SMEs Worldwide',
-      title: 'High-Converting Websites, Web Dashboards & Automated Analytics for Growing SMEs', 
-      subtitle: 'I build custom web services (modern websites, interactive web dashboards) and automated business intelligence systems that help growing SMEs and agencies all over the world scale with speed and clarity.', 
-      intro: 'Engineering modern web platforms, executive dashboards, and actionable growth analytics for SMEs worldwide.',
+      badge: 'Agentic Application Developer',
+      title: 'I Build Working Apps with AI Agents', 
+      subtitle: 'I use AI coding agents and in-app assistants to ship real products: the Marketing ERP App, Drillab, DPIE Student Forum, MisAIAgent and Heart-Plus.', 
+      intro: 'Agentic application development with AI coding agents, in-app assistants, LLM tools with RAG, and AI on the edge.',
       cv_url: 'CV of Md. Abir Ul Islam.pdf'
     },
     sections: { 
       skills: [
         {
-          category: "Web Services & Development",
-          items: ["Modern Websites", "Custom Web Dashboards", "React / Vite", "HTML5 & Vanilla CSS", "JavaScript", "REST APIs", "Cloudflare Pages"]
+          category: "AI Coding Agents",
+          items: ["Lovable", "Claude Code", "SKILL.md & AGENTS.md", "Plan, Build, Verify Loop", "Prompt Design", "Code Review with AI"]
         },
         {
-          category: "BI & Performance Analytics",
-          items: ["Power BI", "SQL", "Python Data Analytics", "Marketing Attribution", "Unit Economics", "Sales Forecasting", "Excel VBA"]
+          category: "Agentic App Engineering",
+          items: ["In-App Assistants", "Tool Calling", "RAG with Supabase", "Groq LLM", "Cloudflare Workers AI", "Supabase Edge Functions", "Rule-Based Assistants"]
         },
         {
-          category: "SME Solutions & Strategy",
-          items: ["Client Portals", "Executive Reporting", "Lead Automation", "Process Optimization", "E-Commerce Metrics", "SME Operations"]
+          category: "Full-Stack Delivery",
+          items: ["React / Vite", "TypeScript", "Supabase (Auth, RLS, Realtime)", "PWA & Offline", "Three.js / CesiumJS", "Chart.js", "SQL & Python"]
         }
-      ], 
+      ],
       experience: [], 
       services: defaultServices,
       clients: defaultClients,
@@ -340,7 +342,11 @@ const Dashboard = ({ theme }) => {
           .order('timestamp', { ascending: false });
         
         if (blogError) throw blogError;
-        setBlogs((Array.isArray(blogsData) && blogsData.length > 0) ? blogsData : allBlogs);
+        // Blog categories come from Supabase: site_content -> blog_categories (map of post id to category).
+        const blogCategoryMap = contentMap.blog_categories || {};
+        setBlogs((Array.isArray(blogsData) && blogsData.length > 0)
+          ? blogsData.map(row => ({ ...row, category: row.category || blogCategoryMap[String(row.id)] || '' }))
+          : allBlogs);
 
       } catch (err) {
         console.error('Dashboard fetch failed, using defaults:', err.message);
@@ -377,6 +383,9 @@ const Dashboard = ({ theme }) => {
     ? siteData.sections.projects
     : allProjects;
 
+  // Job Hunt Mode: hide every price and money field on the public site.
+  const hidePrices = Boolean(siteData?.sections?.hidePricing);
+
   const filteredProjects = allCurrentProjects.filter(p => {
     const matchesCat = projectCategory === 'All Projects' || p.category === projectCategory;
     const searchLower = projectSearch.toLowerCase().trim();
@@ -396,9 +405,10 @@ const Dashboard = ({ theme }) => {
   const currentBlogs = Array.isArray(blogs) && blogs.length > 0 ? blogs : allBlogs;
   const blogCategoriesList = [
     'All Insights',
+    'Agentic AI',
+    'Web & 3D',
     'Strategic Finance & BI',
     'Pricing & Econometrics',
-    'AI Agents & Modern Web',
     'Operations & Portals',
     'Data Science & EDA'
   ];
@@ -444,7 +454,7 @@ const Dashboard = ({ theme }) => {
               textTransform: 'uppercase',
               backdropFilter: 'blur(10px)'
             }}>
-              {siteData?.hero?.badge || 'Data & Analytics Consultant'}
+              {siteData?.hero?.badge || 'Agentic Application Developer'}
             </span>
           </motion.div>
           
@@ -472,7 +482,7 @@ const Dashboard = ({ theme }) => {
               lineHeight: 1.65 
             }}
           >
-            {siteData?.hero?.subtitle || siteData?.hero?.intro || 'I help growing businesses and performance marketing agencies turn scattered ad spend, sales, and operational data into automated Power BI dashboards, actionable insights, and reliable monthly reports.'}
+            {siteData?.hero?.subtitle || siteData?.hero?.intro || 'I build working apps with AI coding agents and in-app assistants.'}
           </motion.p>
           
           <motion.div variants={fadeUp} style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -510,20 +520,20 @@ const Dashboard = ({ theme }) => {
           {/* Hero Metrics Authority Strip */}
           <motion.div variants={fadeUp} className="hero-metrics-strip">
             <div className="hero-metric">
+              <span className="hero-metric__value">3</span>
+              <span className="hero-metric__label">Live Agent-Built Apps</span>
+            </div>
+            <div className="hero-metric">
+              <span className="hero-metric__value">5</span>
+              <span className="hero-metric__label">AI Projects</span>
+            </div>
+            <div className="hero-metric">
+              <span className="hero-metric__value">1</span>
+              <span className="hero-metric__label">In-App Assistant</span>
+            </div>
+            <div className="hero-metric">
               <span className="hero-metric__value">8+</span>
               <span className="hero-metric__label">Enterprise Clients</span>
-            </div>
-            <div className="hero-metric">
-              <span className="hero-metric__value">75%</span>
-              <span className="hero-metric__label">Avg. Time Saved</span>
-            </div>
-            <div className="hero-metric">
-              <span className="hero-metric__value">$220K+</span>
-              <span className="hero-metric__label">Revenue Impact</span>
-            </div>
-            <div className="hero-metric">
-              <span className="hero-metric__value">92%</span>
-              <span className="hero-metric__label">Forecast Accuracy</span>
             </div>
           </motion.div>
 
@@ -539,9 +549,9 @@ const Dashboard = ({ theme }) => {
           variants={fadeUp}
           style={{ textAlign: 'center', marginBottom: '4rem' }}
         >
-          <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>The <span className="text-accent">Ecosystem</span></h2>
+          <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>My <span className="text-accent">Agent Stack</span></h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto' }}>
-            Bridging the gap between raw data and actionable business insights.
+            From the first agent prompt to a shipped product.
           </p>
         </motion.div>
 
@@ -582,12 +592,12 @@ const Dashboard = ({ theme }) => {
           className="glass-panel" 
           style={{ marginTop: '4rem', padding: '3rem', borderRadius: '32px', textAlign: 'center' }}
         >
-          <h3 style={{ fontSize: '1.5rem', marginBottom: '2rem' }}>Strategic <span className="text-accent">Competency Matrix</span></h3>
+          <h3 style={{ fontSize: '1.5rem', marginBottom: '2rem' }}>Agentic <span className="text-accent">Competency Matrix</span></h3>
           <div style={{ maxWidth: '600px', margin: '0 auto' }}>
             <CompetencyRadar theme={theme} />
           </div>
           <p style={{ marginTop: '2rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-            A balanced profile across technical execution, business strategy, and stakeholder communication.
+            AI coding agents, assistant design and full-stack delivery, backed by business and data skills.
           </p>
         </motion.div>
       </section>
@@ -617,12 +627,12 @@ const Dashboard = ({ theme }) => {
             </span>
           </div>
           <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>
-            Strategic <span className="text-accent">Engagement Models</span>
+            Agentic <span className="text-accent">Engagement Models</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
             {Boolean(siteData?.sections?.hidePricing)
-              ? "Bespoke web engineering and high-impact analytics advisory engagements customized to your organization's exact strategic objectives."
-              : "Productized web services and analytics packages tailored for growing SMEs, e-commerce brands, and scaling agencies worldwide."
+              ? "Agent-built apps, in-app assistants and LLM tools, scoped to your exact goal."
+              : "Fixed-scope agentic builds: web apps made with AI agents, assistants with tools, and LLM apps with RAG."
             }
           </p>
         </motion.div>
@@ -740,10 +750,10 @@ const Dashboard = ({ theme }) => {
             </span>
           </div>
           <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>
-            How Much Time & Money <span className="text-accent">Are You Losing?</span>
+            How Much Time Can an Assistant <span className="text-accent">Give Back?</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Adjust the sliders to match your team's current manual reporting workload and see how automation can impact your bottom line.
+            Adjust the sliders to match your team's manual admin work. The numbers show the time an assistant or an automated workflow can free up. This is an estimate, not a promise.
           </p>
         </motion.div>
 
@@ -756,7 +766,7 @@ const Dashboard = ({ theme }) => {
         >
           <div className="roi-calculator__inputs">
             <div className="roi-calculator__field">
-              <label>Hours Spent on Manual Reporting / Month</label>
+              <label>Hours Your Team Spends on Manual Admin Work / Month</label>
               <div className="field-value">{roiInputs.hours} hrs / month</div>
               <input 
                 type="range" 
@@ -772,26 +782,28 @@ const Dashboard = ({ theme }) => {
               </div>
             </div>
 
-            <div className="roi-calculator__field">
-              <label>Effective Team Hourly Rate (USD)</label>
-              <div className="field-value">${roiInputs.rate} / hr</div>
-              <input 
-                type="range" 
-                min="20" 
-                max="200" 
-                step="5" 
-                value={roiInputs.rate}
-                onChange={e => setRoiInputs(prev => ({ ...prev, rate: Number(e.target.value) }))}
-              />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                <span>$20</span>
-                <span>$200</span>
+            {!hidePrices && (
+              <div className="roi-calculator__field">
+                <label>Effective Hourly Cost per Person (USD)</label>
+                <div className="field-value">${roiInputs.rate} / hr</div>
+                <input 
+                  type="range" 
+                  min="20" 
+                  max="200" 
+                  step="5" 
+                  value={roiInputs.rate}
+                  onChange={e => setRoiInputs(prev => ({ ...prev, rate: Number(e.target.value) }))}
+                />
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                  <span>$20</span>
+                  <span>$200</span>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="roi-calculator__field">
-              <label>Number of Active Clients / Reports</label>
-              <div className="field-value">{roiInputs.clients} clients</div>
+              <label>People on the Team</label>
+              <div className="field-value">{roiInputs.clients} people</div>
               <input 
                 type="range" 
                 min="1" 
@@ -809,10 +821,10 @@ const Dashboard = ({ theme }) => {
 
           {/* Dynamic Results */}
           {(() => {
-            const monthlyHoursSaved = Math.round(roiInputs.hours * 0.75);
+            const monthlyHoursSaved = Math.round(roiInputs.hours * 0.7);
             const monthlyCostSaved = monthlyHoursSaved * roiInputs.rate;
             const annualSavings = monthlyCostSaved * 12;
-            const hoursPerClient = roiInputs.clients > 0 ? Math.round((roiInputs.hours * 0.75) / roiInputs.clients) : 0;
+            const hoursPerPerson = roiInputs.clients > 0 ? Math.round((roiInputs.hours * 0.7) / roiInputs.clients) : 0;
             return (
               <div className="roi-calculator__results">
                 <div className="roi-result-card">
@@ -820,20 +832,24 @@ const Dashboard = ({ theme }) => {
                   <div className="roi-result-card__value">{monthlyHoursSaved} hrs</div>
                   <div className="roi-result-card__label">Hours Saved Monthly</div>
                 </div>
-                <div className="roi-result-card">
-                  <div className="roi-result-card__icon"><DollarSign size={24} /></div>
-                  <div className="roi-result-card__value">${monthlyCostSaved.toLocaleString()}</div>
-                  <div className="roi-result-card__label">Monthly Cost Recovered</div>
-                </div>
-                <div className="roi-result-card">
-                  <div className="roi-result-card__icon"><TrendingUp size={24} /></div>
-                  <div className="roi-result-card__value">${annualSavings.toLocaleString()}</div>
-                  <div className="roi-result-card__label">Projected Annual Savings</div>
-                </div>
+                {!hidePrices && (
+                  <>
+                    <div className="roi-result-card">
+                      <div className="roi-result-card__icon"><DollarSign size={24} /></div>
+                      <div className="roi-result-card__value">${monthlyCostSaved.toLocaleString()}</div>
+                      <div className="roi-result-card__label">Monthly Cost Recovered</div>
+                    </div>
+                    <div className="roi-result-card">
+                      <div className="roi-result-card__icon"><TrendingUp size={24} /></div>
+                      <div className="roi-result-card__value">${annualSavings.toLocaleString()}</div>
+                      <div className="roi-result-card__label">Projected Annual Savings</div>
+                    </div>
+                  </>
+                )}
                 <div className="roi-result-card">
                   <div className="roi-result-card__icon"><BarChart3 size={24} /></div>
-                  <div className="roi-result-card__value">{hoursPerClient} hrs</div>
-                  <div className="roi-result-card__label">Freed Per Client / Month</div>
+                  <div className="roi-result-card__value">{hoursPerPerson} hrs</div>
+                  <div className="roi-result-card__label">Freed Per Person / Month</div>
                 </div>
               </div>
             );
@@ -846,116 +862,21 @@ const Dashboard = ({ theme }) => {
                 const el = document.getElementById('contact-section');
                 if (el) {
                   el.scrollIntoView({ behavior: 'smooth' });
-                  const monthlyHoursSaved = Math.round(roiInputs.hours * 0.75);
+                  const monthlyHoursSaved = Math.round(roiInputs.hours * 0.7);
                   const monthlyCostSaved = monthlyHoursSaved * roiInputs.rate;
                   setContactForm(prev => ({
                     ...prev,
-                    message: `Hi Abir, based on my calculator results (${monthlyHoursSaved} hrs/mo saved, $${monthlyCostSaved.toLocaleString()}/mo recovered), I'd like to discuss automating my reporting. We currently spend ${roiInputs.hours} hrs/mo across ${roiInputs.clients} clients.`
+                    message: hidePrices
+                      ? `Hi Abir, based on my calculator results (${monthlyHoursSaved} hrs/mo saved across ${roiInputs.clients} people), I'd like to discuss an assistant or agent build for my team. We spend ${roiInputs.hours} hrs/mo on manual work.`
+                      : `Hi Abir, based on my calculator results (${monthlyHoursSaved} hrs/mo saved, $${monthlyCostSaved.toLocaleString()}/mo recovered), I'd like to discuss an assistant or agent build for my team. We spend ${roiInputs.hours} hrs/mo on manual work across ${roiInputs.clients} people.`
                   }));
                 }
               }}
               style={{ borderRadius: '50px', padding: '0.9rem 2.5rem', fontSize: '1rem' }}
             >
-              <Calculator size={18} /> Claim Your Savings — Book a Call
+              <Calculator size={18} /> Claim Your Time — Book a Call
             </button>
           </div>
-        </motion.div>
-      </section>
-
-      {/* 3. CLIENTS & STRATEGIC PARTNERS */}
-      <section id="clients-section" style={{ paddingTop: '8rem' }}>
-        <motion.div 
-          initial="hidden" 
-          whileInView="visible" 
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          style={{ textAlign: 'center', marginBottom: '3rem' }}
-        >
-          <div style={{ marginBottom: '1rem' }}>
-            <span style={{ 
-              padding: '6px 18px', 
-              borderRadius: '30px', 
-              border: '1px solid var(--border-color)', 
-              color: 'var(--accent)', 
-              fontSize: '0.85rem', 
-              fontWeight: 600,
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              backdropFilter: 'blur(10px)'
-            }}>
-              Proven Track Record
-            </span>
-          </div>
-          <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>
-            Clients & <span className="text-accent">Partner Organizations</span>
-          </h2>
-          <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Collaborated with enterprise conglomerates, growing startups, and innovation programs on data strategy, analytics, and business reporting automation.
-          </p>
-        </motion.div>
-
-        {/* Scrolling Partner Logos Marquee */}
-        <div className="partners-marquee">
-          <div className="partners-track">
-            {[...(Array.isArray(siteData?.sections?.clients) ? siteData.sections.clients : defaultClients), ...(Array.isArray(siteData?.sections?.clients) ? siteData.sections.clients : defaultClients)].map((client, idx) => (
-              <div key={idx} className="partners-badge" title={client.name}>
-                <img src={client.logo} alt={client.name} onError={(e) => { e.target.style.display = 'none'; }} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Detailed Client Cards Grid */}
-        <motion.div 
-          initial="hidden" 
-          whileInView="visible" 
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="clients-grid"
-        >
-          {(Array.isArray(siteData?.sections?.clients) ? siteData.sections.clients : defaultClients).map((client, idx) => (
-            <motion.div key={idx} variants={fadeUp} className="client-card">
-              <div className="client-logo-box">
-                <img src={client.logo} alt={client.name} onError={(e) => { e.target.style.display = 'none'; }} />
-              </div>
-
-              <div className="client-card__name">
-                <span>{client.name}</span>
-                {client.website && client.website !== '#' && (
-                  <a 
-                    href={client.website} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="client-card__link"
-                    title={`Visit ${client.name}`}
-                  >
-                    <ExternalLink size={15} />
-                  </a>
-                )}
-              </div>
-
-              <div className="client-card__industry">{client.industry}</div>
-
-              <p className="client-card__scope">{client.scope}</p>
-
-              <div className="client-card__footer">
-                <span className="client-card__tag">
-                  <CheckCircle size={12} style={{ color: 'var(--accent)' }} />
-                  {client.tag || 'Engagement Partner'}
-                </span>
-                {client.website && client.website !== '#' && (
-                  <a 
-                    href={client.website} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="client-card__link"
-                  >
-                    Visit <ArrowUpRight size={13} />
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          ))}
         </motion.div>
       </section>
 
@@ -980,12 +901,12 @@ const Dashboard = ({ theme }) => {
                 textTransform: 'uppercase',
                 backdropFilter: 'blur(10px)'
               }}>
-                Applied Engineering & Strategic Impact
+                Agentic App Developer • Flagship Apps
               </span>
             </div>
-            <h2 className="section-header__title">Strategic <span className="text-accent">Case Studies & Innovation Hub</span></h2>
+            <h2 className="section-header__title">My <span className="text-accent">Flagship Apps</span> as an Agentic App Developer</h2>
             <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem', fontSize: '1.05rem', maxWidth: '650px', lineHeight: 1.6 }}>
-              {allCurrentProjects.length} enterprise initiatives spanning corporate finance consolidation, econometric pricing simulation, edge AI retrieval agents, and full-stack web applications.
+              Four flagship apps: Marketing ERP App, Drillab, DPIE Student Forum and Ignite Lab (in development). Tap a layer to see how each one works, or press Try Demo to test it with sample data. Use the filters to see all {allCurrentProjects.length} projects.
             </p>
           </motion.div>
 
@@ -1054,7 +975,7 @@ const Dashboard = ({ theme }) => {
           <div style={{ position: 'relative', flex: 1, minWidth: '260px' }}>
             <input 
               type="text"
-              placeholder="Filter by keyword, tech (React, Python, Groq, CesiumJS, SQL)..."
+              placeholder="Filter by keyword, tech (Lovable, Claude Code, Groq, Supabase, CesiumJS)..."
               value={projectSearch}
               onChange={(e) => setProjectSearch(e.target.value)}
               className="admin-input"
@@ -1124,6 +1045,19 @@ const Dashboard = ({ theme }) => {
                           {project.category}
                         </span>
                       )}
+                      {project?.status && (
+                        <span style={{ 
+                          fontSize: '0.75rem', 
+                          padding: '3px 10px', 
+                          borderRadius: '12px', 
+                          background: 'var(--accent-glow)',
+                          border: '1px solid var(--border-color)',
+                          color: 'var(--text-main)', 
+                          fontWeight: 600 
+                        }}>
+                          {project.status}
+                        </span>
+                      )}
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                         PROJECT {numStr} OF {String(spotlightProjects.length).padStart(2, '0')}
                       </span>
@@ -1168,6 +1102,16 @@ const Dashboard = ({ theme }) => {
                       </div>
                     )}
 
+                    {/* Interactive system architecture */}
+                    {Array.isArray(project?.architecture) && project.architecture.length > 0 && (
+                      <div>
+                        <span style={{ color: 'var(--accent)', fontSize: '0.7rem', letterSpacing: '1px', textTransform: 'uppercase', fontWeight: 700, display: 'block', marginBottom: '6px' }}>
+                          System Architecture · tap a layer:
+                        </span>
+                        <InteractiveArchitecture layers={project.architecture} compact />
+                      </div>
+                    )}
+
                     {/* Tech Tags */}
                     <div className="spotlight-project__tags">
                       {(Array.isArray(project?.tags) ? project.tags : []).map((tag, tIndex) => (
@@ -1192,14 +1136,14 @@ const Dashboard = ({ theme }) => {
                           setSelectedProject({ ...project, index });
                           setIsModalOpen(true);
                         }} 
-                        className="btn" 
+                        className="btn"
                         style={{ borderRadius: '50px', padding: '0.7rem 1.2rem', fontSize: '0.88rem' }}
-                        title="Quick Preview"
+                        title={hasDemo(project.id) ? 'Try the demo and quick view' : 'Quick View'}
                       >
-                        <Eye size={15} /> Quick View
+                        {hasDemo(project.id) ? (<><Play size={15} /> Try Demo</>) : (<><Eye size={15} /> Quick View</>)}
                       </button>
 
-                      {project?.link && project.link !== '#' && (
+                      {project?.link && project.link !== '#' && project.link !== project.github_link && (
                         <a 
                           href={project.link} 
                           target="_blank" 
@@ -1509,6 +1453,104 @@ const Dashboard = ({ theme }) => {
 
 
 
+      {/* 4.5 CLIENTS & PARTNERS */}
+      <section id="clients-section" style={{ paddingTop: '8rem' }}>
+        <motion.div 
+          initial="hidden" 
+          whileInView="visible" 
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeUp}
+          style={{ textAlign: 'center', marginBottom: '3rem' }}
+        >
+          <div style={{ marginBottom: '1rem' }}>
+            <span style={{ 
+              padding: '6px 18px', 
+              borderRadius: '30px', 
+              border: '1px solid var(--border-color)', 
+              color: 'var(--accent)', 
+              fontSize: '0.85rem', 
+              fontWeight: 600,
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+              backdropFilter: 'blur(10px)'
+            }}>
+              Proven Track Record
+            </span>
+          </div>
+          <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>
+            Clients & <span className="text-accent">Partner Organizations</span>
+          </h2>
+          <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
+            I work with enterprise teams, startups and community programs on apps, assistants, reporting and automation.
+          </p>
+        </motion.div>
+
+        {/* Scrolling Partner Logos Marquee */}
+        <div className="partners-marquee">
+          <div className="partners-track">
+            {[...(Array.isArray(siteData?.sections?.clients) ? siteData.sections.clients : defaultClients), ...(Array.isArray(siteData?.sections?.clients) ? siteData.sections.clients : defaultClients)].map((client, idx) => (
+              <div key={idx} className="partners-badge" title={client.name}>
+                <img src={client.logo} alt={client.name} onError={(e) => { e.target.style.display = 'none'; }} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Detailed Client Cards Grid */}
+        <motion.div 
+          initial="hidden" 
+          whileInView="visible" 
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerContainer}
+          className="clients-grid"
+        >
+          {(Array.isArray(siteData?.sections?.clients) ? siteData.sections.clients : defaultClients).map((client, idx) => (
+            <motion.div key={idx} variants={fadeUp} className="client-card">
+              <div className="client-logo-box">
+                <img src={client.logo} alt={client.name} onError={(e) => { e.target.style.display = 'none'; }} />
+              </div>
+
+              <div className="client-card__name">
+                <span>{client.name}</span>
+                {client.website && client.website !== '#' && (
+                  <a 
+                    href={client.website} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="client-card__link"
+                    title={`Visit ${client.name}`}
+                  >
+                    <ExternalLink size={15} />
+                  </a>
+                )}
+              </div>
+
+              <div className="client-card__industry">{client.industry}</div>
+
+              <p className="client-card__scope">{client.scope}</p>
+
+              <div className="client-card__footer">
+                <span className="client-card__tag">
+                  <CheckCircle size={12} style={{ color: 'var(--accent)' }} />
+                  {client.tag || 'Engagement Partner'}
+                </span>
+                {client.website && client.website !== '#' && (
+                  <a 
+                    href={client.website} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="client-card__link"
+                  >
+                    Visit <ArrowUpRight size={13} />
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+
       {/* 5. INSIGHTS / BLOG SECTION */}
       <section id="blog-section" style={{ paddingTop: '8rem' }}>
         <div className="section-header">
@@ -1533,9 +1575,9 @@ const Dashboard = ({ theme }) => {
                 Knowledge Base & Case Studies
               </span>
             </div>
-            <h2 className="section-header__title">Project Insights & <span className="text-accent">Architectural Breakdowns</span></h2>
+            <h2 className="section-header__title">Agentic Build Notes & <span className="text-accent">Architecture Breakdowns</span></h2>
             <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem', fontSize: '1.05rem', maxWidth: '650px', lineHeight: 1.6 }}>
-              Comprehensive engineering and business analytics deep-dives for every project, exploring mathematical modeling, architecture decisions, and quantifiable business ROI.
+              Build notes for every project: how AI agents wrote the code, where an assistant helps, and what the architecture looks like.
             </p>
           </motion.div>
         </div>
@@ -1732,7 +1774,7 @@ const Dashboard = ({ theme }) => {
             Frequently <span className="text-accent">Asked Questions</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Answers to the most common concerns from agency owners, e-commerce founders, and operations teams evaluating data consulting partnerships.
+            Answers to common questions about agent-built apps, in-app assistants and how I work.
           </p>
         </motion.div>
 
@@ -1745,40 +1787,28 @@ const Dashboard = ({ theme }) => {
         >
           {[
             {
-              q: "Do you build custom websites and web dashboards for SMEs worldwide?",
-              a: "Yes! I engineer custom web services — including high-converting business websites, interactive client portals, and bespoke web analytics dashboards — for growing SMEs, startups, and agencies across North America, the UK, Europe, Australia, and worldwide. Engagements are managed asynchronously with fast turnarounds and scheduled video strategy calls."
+              q: "What does an Agentic Application Developer do?",
+              a: "I build applications with AI coding agents. I set the goal and the rules, direct the agent (Lovable or Claude Code) through small steps, check each result, and ship the working app. I also add in-app assistants, LLM search and edge AI."
             },
             {
-              q: "What is the difference between a custom web dashboard and a Power BI report?",
-              a: "Power BI is an enterprise analytics platform ideal for internal financial modeling and cross-channel marketing attribution. A custom web dashboard is a fast, responsive, web-native application that can be accessed from any browser, embedded into your website or client portal, and customized with your exact brand styling without recurring per-user Microsoft licenses."
+              q: "Can you show real apps built this way?",
+              a: "Yes. The Marketing ERP App is a 31,000-line single-file PWA with a public repo. Drillab was my first Lovable build: React, Supabase edge functions and a 3D robot hero. DPIE Student Forum is a live alumni community. MisAIAgent and Heart-Plus add LLM answers and edge AI."
             },
             {
-              q: "We already use Excel and Google Sheets. Why do we need an automated dashboard or web portal?",
-              a: "Excel is powerful for ad-hoc analysis but breaks down when you need real-time, multi-source reporting across ad platforms, CRMs, and e-commerce backends. Power BI automates data refresh, eliminates copy-paste errors, and gives your team interactive drill-down views that spreadsheets simply can't replicate. You keep your spreadsheets — I build the layer above them."
+              q: "Does an in-app assistant need a large language model?",
+              a: "Not always. MAYA, the assistant in the Marketing ERP App, is rule-based: it uses local arithmetic, text matching and the user's own data. It sends briefs, alerts, explains figures and runs actions. When a large language model fits better, I build an LLM app with grounded RAG and a strict context limit."
             },
             {
-              q: "How long does a typical engagement take from kickoff to delivery?",
-              a: "A Rapid BI Audit (Offer A) delivers a full architecture report in 3-5 business days. A Custom Dashboard project (Offer B) typically ships production-ready within 2-3 weeks, including data pipeline setup, design iteration, and staff training. Retainer partnerships (Offer C) begin with a 2-week onboarding sprint followed by ongoing bi-weekly deliverables."
+              q: "How long does an agent-built app take?",
+              a: "A focused web app takes about 7 to 14 business days. An in-app assistant takes 1 to 2 weeks. An LLM app with retrieval usually takes 2 to 3 weeks, including a test set to check answer quality."
             },
             {
-              q: "What if our data is messy, incomplete, or spread across too many tools?",
-              a: "That's exactly the problem I solve. Every engagement starts with a thorough data inventory and source mapping exercise. I clean, normalize, and consolidate data from Meta Ads, Google Ads, GA4, Shopify, HubSpot, Airtable, and dozens of other tools into a unified pipeline. Messy data isn't a blocker — it's day one."
+              q: "Who owns the code and the data?",
+              a: "You do. The code goes on your GitHub with a clear history and a README. The data stays in your Supabase project or your own storage. I do not keep your data after the work ends."
             },
             {
-              q: "Can we try a small project before committing to a larger engagement?",
-              a: "Absolutely. The Rapid BI Audit (Offer A at $450–$750) is designed as a low-risk entry point. You get a full diagnostic report with actionable recommendations, and if we're a good fit, we can scale into a Custom Dashboard or Retainer engagement. No long-term contracts required."
-            },
-            {
-              q: "What makes you different from hiring a full-time data analyst?",
-              a: "A full-time analyst costs $60K–$120K+ annually in salary, benefits, and tooling — plus months of ramp-up time. As a fractional partner, you get senior-level data architecture and strategic consulting at a fraction of the cost, with zero onboarding overhead. I deliver production systems, not learning curves."
-            },
-            {
-              q: "Do you sign NDAs and protect our sensitive business data?",
-              a: "Yes. Mutual NDA execution is standard before any data sharing begins. I follow strict data governance protocols: all credentials are stored in encrypted vaults, access is scoped to the minimum necessary, and I never retain client data after project completion unless explicitly requested for ongoing retainer work."
-            },
-            {
-              q: "Will my team need technical skills to use the dashboards you build?",
-              a: "Not at all. Every dashboard I deliver is designed for non-technical stakeholders — account managers, C-suite, and operations teams. I provide interactive Loom video walkthroughs, written documentation, and 30-day post-delivery support so your team feels confident from day one."
+              q: "Do you sign NDAs and protect our data?",
+              a: "Yes. I sign a mutual NDA before any data sharing. Access is limited to what the task needs, and secrets stay out of the code and commits."
             }
           ].map((faq, idx) => (
             <div key={idx} className={`faq-item ${openFaqIndex === idx ? 'faq-item--open' : ''}`}>
@@ -1823,10 +1853,10 @@ const Dashboard = ({ theme }) => {
             </span>
           </div>
           <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>
-            Let's Solve Your <span className="text-accent">Data Challenges</span>
+            Let's Build Your Next App with <span className="text-accent">AI Agents</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Ready to turn manual spreadsheets into automated Power BI intelligence? Book a 15-minute intro or send your project specifications below.
+            Have a product idea, a messy workflow or a data question? Book a 15-minute intro or send your project details below.
           </p>
         </motion.div>
 
@@ -1954,14 +1984,14 @@ const Dashboard = ({ theme }) => {
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-muted)', marginBottom: '6px' }}>
-                  Your Project Scope / Web & Data Needs *
+                  Your Project Scope / App & AI Needs *
                 </label>
                 <textarea 
                   required 
                   rows={4} 
                   className="contact-input" 
                   style={{ resize: 'vertical' }}
-                  placeholder="Tell me about your business, whether you need a modern website, custom interactive web dashboard, or automated analytics reporting system..."
+                  placeholder="Tell me about your idea: an app built with AI agents, an in-app assistant, an LLM app with RAG, or a reporting problem..."
                   value={contactForm.message}
                   onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                 />

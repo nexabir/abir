@@ -1,5 +1,71 @@
 export const allBlogs = [
   {
+    id: 1798675200000,
+    slug: "blog-marketing-erp-app",
+    timestamp: 1798675200000,
+    title: "Marketing ERP App: Building a 31,000-Line System with AI Coding Agents",
+    category: "Agentic AI",
+    readTime: "7 min read",
+    snippet: "One HTML file, 15 views, Supabase login with row-level security, live chat and an in-app assistant. Here is how AI coding agents helped me build and ship the Marketing ERP App.",
+    image: "/assets/projects/agency_reporting.jpg",
+    project_id: "marketing-erp-app",
+    github_link: "https://github.com/abir2022/marketing-erp-app",
+    live_link: "https://arl-marketing-management-system.vercel.app",
+    content: `
+      <h2>What the Marketing ERP App does</h2>
+      <p>The Marketing ERP App (AKIJ Resource Marketing Management System) is a single-file PWA for a marketing team. It holds 15 views: a control tower, processes, campaigns, awards, risks, governance, calendar, team chat and more.</p>
+      <br/>
+      <h2>Built with AI coding agents</h2>
+      <p>I built the app with AI coding agents. A skill file sets the rules. Plan and spec documents break the work into small steps. After each step I check the result.</p>
+      <ul>
+        <li><strong>Skill file:</strong> sets the layout, data rules and the guardrails the agent must follow.</li>
+        <li><strong>Plan and spec docs:</strong> each feature starts as a written plan with checks.</li>
+        <li><strong>Verify loop:</strong> every step ends with a check, then a small commit.</li>
+      </ul>
+      <br/>
+      <h2>MAYA, the in-app assistant</h2>
+      <p>MAYA works inside the app. It sends a morning brief, raises deadline alerts, turns figures into plain sentences, answers policy questions and reads Word and PDF files in the browser. It also runs actions from chat, such as muting an alert type.</p>
+      <p><strong>MAYA is rule-based.</strong> It uses local arithmetic, text matching and the user's own data. It does not call a large language model.</p>
+      <br/>
+      <h2>Stack</h2>
+      <p>One <code>index.html</code> with vanilla JavaScript. Supabase gives login, row-level security, RPC functions and realtime chat. Browser PDF parsing runs on a bundled pdf.js.</p>
+      <p><a href="https://arl-marketing-management-system.vercel.app" target="_blank">Open the live app</a> | <a href="https://github.com/abir2022/marketing-erp-app" target="_blank">View the code on GitHub</a></p>
+    `
+  },
+  {
+    id: 1798675200001,
+    slug: "blog-building-with-ai-coding-agents",
+    timestamp: 1798675200001,
+    title: "How I Build Apps with AI Coding Agents: Lovable, Claude Code and the Verify Loop",
+    category: "Agentic AI",
+    readTime: "6 min read",
+    snippet: "The agent writes code. I set the goal, check the result and decide what ships. Three apps taught me the loop: written rules, small steps, and one check for each step.",
+    image: "/assets/projects/financial_consolidation.jpg",
+    content: `
+      <h2>From prompt to shipped app</h2>
+      <p>I build applications with AI coding agents. The agent writes code. I set the goal, check the result and decide what ships.</p>
+      <br/>
+      <h2>Three apps, three lessons</h2>
+      <ul>
+        <li><strong>Drillab (Lovable):</strong> my first agent-built app. Events, programs, member portal, admin panel, a 3D robot hero and 9 Supabase Edge Functions.</li>
+        <li><strong>DPIE Student Forum:</strong> a live alumni community with verified members, events and mentorship.</li>
+        <li><strong>Marketing ERP App:</strong> a 31,000-line single-file PWA built with Claude Code, a skill file and plan documents.</li>
+      </ul>
+      <br/>
+      <h2>The loop I follow</h2>
+      <ul>
+        <li><strong>1. Write the rule.</strong> A skill file or a short spec says what the agent must not break.</li>
+        <li><strong>2. Cut small steps.</strong> One feature per step. Each step has a check.</li>
+        <li><strong>3. Check the result.</strong> Run the check. Read the diff. Fix the cause, not the symptom.</li>
+        <li><strong>4. Commit.</strong> A small, clear commit message that says why.</li>
+      </ul>
+      <br/>
+      <h2>Where the assistant is rule-based</h2>
+      <p>An in-app assistant does not need a large language model to be useful. MAYA in the Marketing ERP App uses rules, local data and text matching. It sends alerts, explains figures and runs actions. This keeps it fast, private and predictable.</p>
+      <p><a href="https://github.com/abir2022" target="_blank">See my projects on GitHub</a></p>
+    `
+  },
+  {
     id: 1777738470286,
     slug: "blog-data-deciphered-bridge",
     timestamp: 1777738470286,
@@ -61,7 +127,7 @@ export const allBlogs = [
     slug: "blog-misaiagent",
     timestamp: 1777911200000,
     title: "Eliminating Hallucinations: Building a Grounded Edge AI Agent with Groq & Supabase",
-    category: "AI Agents & Modern Web",
+    category: "Agentic AI",
     readTime: "5 min read",
     snippet: "Generative AI without strict grounding is an enterprise liability. We built MisAIAgent using Groq LPU inference, Supabase PostgreSQL rows, and edge functions to achieve deterministic sub-second search...",
     image: "/assets/projects/agency_reporting.jpg",
@@ -148,7 +214,7 @@ export const allBlogs = [
     slug: "blog-rivers-of-bangladesh",
     timestamp: 1778170400000,
     title: "Interactive 3D Geospatial Intelligence: Visualizing Bangladesh's River Networks with CesiumJS",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     readTime: "8 min read",
     snippet: "River morphology, siltation, and seasonal flooding require immersive spatial analysis. Learn how we built a browser-based 3D GIS platform using CesiumJS, KML/KMZ topological layers, and React...",
     image: "/assets/projects/financial_consolidation.jpg",
@@ -177,7 +243,7 @@ export const allBlogs = [
     slug: "blog-mrittika",
     timestamp: 1778256800000,
     title: "Headless Content Publishing Without the Vulnerabilities: The Architecture of Mrittika",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     readTime: "5 min read",
     snippet: "Why run vulnerable WordPress databases when you can commit content directly to GitHub via API? Here is how Mrittika delivers an ultra-fast, 100/100 Lighthouse editorial platform...",
     image: "/assets/projects/agency_reporting.jpg",
@@ -446,7 +512,7 @@ export const allBlogs = [
     slug: "blog-heart-plus",
     timestamp: 1779120800000,
     title: "Edge-First HealthTech: Building an ECG Triage Prototype on Cloudflare Workers AI",
-    category: "AI Agents & Modern Web",
+    category: "Agentic AI",
     readTime: "7 min read",
     snippet: "Rural clinics often lack on-site cardiologists. We built Heart-Plus to explore sub-200ms edge AI triage inference using Cloudflare Workers, D1 SQL, and Workers AI...",
     image: "/assets/projects/financial_consolidation.jpg",
@@ -472,7 +538,7 @@ export const allBlogs = [
     slug: "blog-ignite-lab",
     timestamp: 1779207200000,
     title: "Immersive Virtual Vocational Training: Architecting Ignite Lab's 3D Simulation Platform",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     readTime: "6 min read",
     snippet: "Physical training equipment is expensive and hazardous for beginners. We engineered Ignite Lab with browser-based 3D drill simulations, course management, and Supabase RBAC...",
     image: "/assets/projects/agency_reporting.jpg",
@@ -548,7 +614,7 @@ export const allBlogs = [
     slug: "blog-nexabir-demo",
     timestamp: 1779466400000,
     title: "Multi-Viewport Showcase: Engineering a Responsive Product Demo Suite",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     readTime: "4 min read",
     snippet: "Demonstrating how software dashboards adapt across mobile, tablet, and desktop breakpoints is essential for client confidence. Here is how we built a standalone demo suite...",
     image: "/assets/projects/financial_consolidation.jpg",

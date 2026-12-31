@@ -12,6 +12,52 @@ import Loader from './components/Loader';
 import { supabase } from './lib/supabaseClient';
 import { Navigate } from 'react-router-dom';
 
+const ADMIN_EMAIL = String(import.meta.env.VITE_ADMIN_EMAIL || '').trim().toLowerCase();
+
+const ProtectedRoute = ({ children, theme }) => {
+  const [session, setSession] = useState(null);
+  const [checking, setChecking] = useState(true);
+
+  useEffect(() => {
+    if (!supabase) {
+      setChecking(false);
+      return;
+    }
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setChecking(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription?.unsubscribe();
+  }, []);
+
+  if (checking) return <Loader theme={theme} />;
+
+  if (!supabase) return (
+    <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)' }}>
+      Supabase Connection Error. Please check your Environment Variables.
+    </div>
+  );
+
+  if (!session) return <Navigate to="/login" replace />;
+
+  if (ADMIN_EMAIL && String(session.user?.email || '').trim().toLowerCase() !== ADMIN_EMAIL) {
+    return (
+      <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', color: 'var(--accent)' }}>
+        <p>This account is not the admin account.</p>
+        <button className="btn" onClick={() => supabase.auth.signOut()}>Sign out</button>
+      </div>
+    );
+  }
+
+  return children;
+};
+
 function App() {
   const [loading, setLoading] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
@@ -56,41 +102,6 @@ function App() {
 
 
 
-  const ProtectedRoute = ({ children }) => {
-    const [session, setSession] = useState(null);
-    const [checking, setChecking] = useState(true);
-
-    useEffect(() => {
-      if (!supabase) {
-        setChecking(false);
-        return;
-      }
-
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        setSession(session);
-        setChecking(false);
-      });
-
-      const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-        setSession(session);
-      });
-
-      return () => subscription?.unsubscribe();
-    }, []);
-
-    if (checking) return <Loader theme={theme} />;
-    
-    if (!supabase) return (
-      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)' }}>
-        Supabase Connection Error. Please check your Environment Variables.
-      </div>
-    );
-
-    if (!session) return <Navigate to="/login" replace />;
-
-    return children;
-  };
-
 
   useEffect(() => {
     console.log('App initialized at path:', window.location.pathname);
@@ -119,7 +130,7 @@ function App() {
         <Route 
           path="/admin" 
           element={
-            <ProtectedRoute>
+            <ProtectedRoute theme={theme}>
               <div style={{ padding: '2rem' }}>
                 <Admin theme={theme} />
               </div>

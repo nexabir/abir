@@ -15,7 +15,13 @@ const Login = () => {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    
+
+    if (!supabase) {
+      setError('Supabase is not connected. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+      setLoading(false);
+      return;
+    }
+
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,

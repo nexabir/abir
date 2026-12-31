@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle, Target, Settings, Award, ExternalLink, FolderGit2, BookOpen } from 'lucide-react';
+import { X, CheckCircle, Target, Settings, Award, ExternalLink, FolderGit2, BookOpen, Layers, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import ProjectDemo, { hasDemo } from './ProjectDemo';
+import InteractiveArchitecture from './InteractiveArchitecture';
 
 const ProjectModal = ({ isOpen, onClose, project, theme }) => {
   const navigate = useNavigate();
@@ -122,6 +124,17 @@ const ProjectModal = ({ isOpen, onClose, project, theme }) => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
               
+              {/* Interactive Demo */}
+              {hasDemo(project.id) && (
+                <section style={{ padding: '1.5rem', background: 'var(--bg-panel)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem', color: 'var(--accent)' }}>
+                    <Play size={20} />
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>Try It — Interactive Demo</h3>
+                  </div>
+                  <ProjectDemo projectId={project.id} />
+                </section>
+              )}
+
               {/* Problem */}
               {project.problem && (
                 <section style={{ padding: '1.5rem', background: 'var(--bg-panel)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
@@ -141,6 +154,35 @@ const ProjectModal = ({ isOpen, onClose, project, theme }) => {
                     <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>The Approach</h3>
                   </div>
                   <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.98rem' }}>{project.approach}</p>
+                </section>
+              )}
+
+              {/* System Architecture (interactive) */}
+              {Array.isArray(project.architecture) && project.architecture.length > 0 && (
+                <section style={{ padding: '1.5rem', background: 'var(--bg-panel)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem', color: 'var(--accent)' }}>
+                    <Layers size={20} />
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>System Architecture</h3>
+                  </div>
+                  <InteractiveArchitecture layers={project.architecture} compact />
+                </section>
+              )}
+
+              {/* Proof of Work */}
+              {Array.isArray(project.proof) && project.proof.length > 0 && (
+                <section style={{ padding: '1.5rem', background: 'var(--bg-panel)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem', color: 'var(--accent)' }}>
+                    <BookOpen size={20} />
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>Proof of Work</h3>
+                  </div>
+                  <div style={{ display: 'grid', gap: '0.6rem' }}>
+                    {project.proof.map((item, i) => (
+                      <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.95rem', lineHeight: 1.5 }}>
+                        <CheckCircle size={16} style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '3px' }} />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
                 </section>
               )}
 
@@ -204,7 +246,7 @@ const ProjectModal = ({ isOpen, onClose, project, theme }) => {
                   <BookOpen size={16} style={{ color: 'var(--accent)' }} /> Read Blog Deep-Dive
                 </button>
               )}
-              {project.link && project.link !== '#' && (
+              {project.link && project.link !== '#' && project.link !== project.github_link && (
                 <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn" style={{ borderRadius: '50px', padding: '0.75rem 1.5rem' }}>
                   <ExternalLink size={16} /> View Live Solution
                 </a>

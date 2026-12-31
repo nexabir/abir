@@ -1,4 +1,62 @@
-export const allProjects = [
+import { projectArchitecture, flagshipOrder } from './projectArchitecture.js';
+
+const rawProjects = [
+  {
+    id: "marketing-erp-app",
+    title: "Marketing ERP App: Marketing Management System with MAYA",
+    category: "Agentic AI",
+    impact_badge: "Built with AI Agents",
+    problem: "A marketing team tracked tasks, KPIs and monthly revenue across spreadsheets and chat. Nobody could see another person's work, and reports arrived after the month closed.",
+    approach: "Built a single-file PWA with AI coding agents (Claude Code with a skill file and plan documents). It uses Supabase login with row-level security, live team chat, KPI approvals and MAYA, an in-app assistant.",
+    impact: [
+      "One app replaces scattered sheets: 15 views, live chat, KPI scores and monthly reports",
+      "MAYA sends morning briefs, reads Word and PDF files, answers policy questions and runs actions from chat",
+      "The source is public: 31,000 lines in one file, with skill, plan and spec documents behind it"
+    ],
+    desc: "Single-file PWA for a marketing team: 15 views, Supabase login with row-level security, live chat, KPI and revenue reports, and MAYA, an in-app assistant.",
+    tags: ["AI Coding Agents", "Claude Code", "In-App Assistant", "Supabase", "RLS", "PWA"],
+    image: "/assets/projects/agency_reporting.jpg",
+    link: "https://arl-marketing-management-system.vercel.app",
+    github_link: "https://github.com/abir2022/marketing-erp-app",
+    featured: true,
+    blog_id: 1798675200000
+  },
+  {
+    id: "drillab",
+    title: "Drillab: Robotics & AI Lab Platform",
+    category: "Agentic AI",
+    impact_badge: "First Agent-Built App",
+    problem: "A robotics and AI learning lab in Dinajpur needed one place for events, programs, registrations, member cards and public content, run by a small team.",
+    approach: "My first app built with Lovable. I directed the agent through a React and TypeScript frontend, a Three.js robot hero, a Supabase database, 9 edge functions and a Drizzle schema with migrations.",
+    impact: [
+      "Public site, member portal, blog, gallery and an admin panel with 12 editors",
+      "9 Supabase Edge Functions for sign-up approval, user management, CV download, media and RSS",
+      "SEO basics included: sitemap, robots.txt and llms.txt"
+    ],
+    desc: "Robotics and AI lab platform built with Lovable: events, programs, registrations, member portal, an admin panel, a 3D robot hero and Supabase edge functions.",
+    tags: ["Lovable", "React", "TypeScript", "Supabase Edge Functions", "Three.js", "Drizzle"],
+    image: "/assets/projects/financial_consolidation.jpg",
+    link: "https://drillab-red.vercel.app",
+    featured: true
+  },
+  {
+    id: "dpiex-student-forum",
+    title: "DPIE Student Forum: Alumni Community Platform",
+    category: "Web & 3D",
+    impact_badge: "Live Community App",
+    problem: "Alumni of Dinajpur Polytechnic Institute had no verified place to reconnect, join events or mentor current students.",
+    approach: "Built and shipped a live alumni forum with verified member profiles, events, mentorship, a member directory and a record of the institute's history.",
+    impact: [
+      "Live at dpiexstudentforum.com with a verified alumni network",
+      "Events, mentorship and a member directory in one place",
+      "Keeps the institute's engineering legacy recorded"
+    ],
+    desc: "Alumni forum of Dinajpur Polytechnic Institute: verified ex-students, events, mentorship, member directory and legacy records.",
+    tags: ["Web App", "Alumni Network", "Verified Members", "Events", "Mentorship"],
+    image: "/assets/projects/b2b_sales_pipeline.jpg",
+    link: "https://www.dpiexstudentforum.com/",
+    featured: true
+  },
   {
     id: "strategic-financial-dashboard",
     title: "Multi-Company Strategic Financial Dashboard",
@@ -16,13 +74,13 @@ export const allProjects = [
     image: "/assets/projects/financial_consolidation.jpg",
     link: "https://strategic-financial-dashboard-pi.vercel.app",
     github_link: "https://github.com/abir2022/strategic-financial-dashboard",
-    featured: true,
+    featured: false,
     blog_id: 1777824800001
   },
   {
     id: "misaiagent",
     title: "MisAIAgent: Grounded Academic & Departmental LLM Agent",
-    category: "AI Agents & Modern Web",
+    category: "Agentic AI",
     impact_badge: "Sub-Second Vector Search",
     problem: "University departments and large institutions maintain siloed databases of faculty rosters, course catalogues, and prerequisites, causing administrative staff to spend hundreds of hours manually answering repetitive student inquiries.",
     approach: "Built a grounded AI retrieval agent using Groq ultra-fast LLM inference, Supabase PostgreSQL, and serverless edge functions to deliver factual, hallucination-free natural language query answers.",
@@ -36,7 +94,7 @@ export const allProjects = [
     image: "/assets/projects/agency_reporting.jpg",
     link: "https://misaiagent.vercel.app",
     github_link: "https://github.com/abir2022/misaiagent",
-    featured: true,
+    featured: false,
     blog_id: 1777824800002
   },
   {
@@ -56,7 +114,7 @@ export const allProjects = [
     image: "/assets/projects/ecom_profitability.jpg",
     link: "https://price-elasticity-cockpit.vercel.app",
     github_link: "https://github.com/abir2022/price-elasticity-cockpit",
-    featured: true,
+    featured: false,
     blog_id: 1777824800003
   },
   {
@@ -76,13 +134,13 @@ export const allProjects = [
     image: "/assets/projects/b2b_sales_pipeline.jpg",
     link: "https://github.com/abir2022/ops-flash-report",
     github_link: "https://github.com/abir2022/ops-flash-report",
-    featured: true,
+    featured: false,
     blog_id: 1777824800004
   },
   {
     id: "Rivers-of-Bangladesh",
     title: "Rivers of Bangladesh: Interactive 3D Geospatial Intelligence",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     impact_badge: "3D GIS Visualization",
     problem: "Environmental researchers, river basin authorities, and water resource planners lacked an accessible, immersive 3D digital atlas to analyze river network morphology, historical hydrological shifts, and seasonal flooding risks.",
     approach: "Developed a web-based 3D GIS platform powered by CesiumJS, custom KML/KMZ topological spatial layers, React, and Supabase authentication to visualize bathymetry, historical trajectories, and community field notes.",
@@ -96,13 +154,13 @@ export const allProjects = [
     image: "/assets/projects/financial_consolidation.jpg",
     link: "https://rivers-of-bangladesh-six.vercel.app",
     github_link: "https://github.com/abir2022/Rivers-of-Bangladesh",
-    featured: true,
+    featured: false,
     blog_id: 1777824800005
   },
   {
     id: "Mrittika",
     title: "Mrittika: Content-Driven Web Platform & Headless CMS",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     impact_badge: "Secure Headless CMS",
     problem: "Small businesses and cultural publishers struggle with heavyweight CMS platforms (such as WordPress) that present severe security vulnerabilities, slow load times, and complex database maintenance.",
     approach: "Architected a lightning-fast static content platform paired with a secure local admin dashboard that directly commits structured product, category, and blog updates to GitHub via API, triggering automated Vercel CI/CD builds.",
@@ -116,7 +174,7 @@ export const allProjects = [
     image: "/assets/projects/agency_reporting.jpg",
     link: "https://mrittika-six.vercel.app",
     github_link: "https://github.com/abir2022/Mrittika",
-    featured: true,
+    featured: false,
     blog_id: 1777824800006
   },
   {
@@ -302,7 +360,7 @@ export const allProjects = [
   {
     id: "Heart-Plus",
     title: "Heart-Plus: Cloudflare Workers AI ECG Triage Telemetry",
-    category: "AI Agents & Modern Web",
+    category: "Agentic AI",
     impact_badge: "Edge AI Healthcare",
     problem: "Remote rural health centers lack on-site cardiology specialists, delaying initial ECG risk stratification and critical triage decisions.",
     approach: "Created an edge-first healthcare telemetry prototype on Cloudflare Workers, D1 SQL, R2 object storage, and Workers AI inference to process lead telemetry and assist preliminary triage.",
@@ -322,7 +380,7 @@ export const allProjects = [
   {
     id: "ignite-lab",
     title: "Ignite Lab: Virtual Training Platform & 3D Drill-Lab",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     impact_badge: "Immersive EdTech",
     problem: "Technical vocational education requires expensive physical lab equipment, preventing remote learners from practicing hands-on machinery maintenance procedures.",
     approach: "Architected an interactive training portal with a 3D web drill-lab simulator, course curriculum management, role-based instructor permissions, and Supabase database.",
@@ -336,7 +394,7 @@ export const allProjects = [
     image: "/assets/projects/agency_reporting.jpg",
     link: "https://github.com/abir2022/ignite-lab",
     github_link: "https://github.com/abir2022/ignite-lab",
-    featured: false,
+    featured: true,
     blog_id: 1777824800017
   },
   {
@@ -382,7 +440,7 @@ export const allProjects = [
   {
     id: "nexabir-demo",
     title: "Nexabir Showcase: Interactive Responsive Product Demo",
-    category: "AI Agents & Modern Web",
+    category: "Web & 3D",
     impact_badge: "Cross-Device UI/UX",
     problem: "Prospective enterprise clients need to preview responsive software dashboards and client portal interfaces across desktop, tablet, and mobile breakpoints prior to custom development.",
     approach: "Built a modular standalone product showcase demonstrating responsive multi-viewport layouts, dark/light theme switching, and interactive dashboard telemetry.",
@@ -461,11 +519,25 @@ export const allProjects = [
   }
 ];
 
+// Merge system architecture and proof into every project.
+// The flagship apps come first, in flagshipOrder; the rest keep their order.
+export const allProjects = rawProjects
+  .map(p => ({ ...p, ...(projectArchitecture[p.id] || {}) }))
+  .sort((a, b) => {
+    const ai = flagshipOrder.indexOf(a.id);
+    const bi = flagshipOrder.indexOf(b.id);
+    if (ai === -1 && bi === -1) return 0;
+    if (ai === -1) return 1;
+    if (bi === -1) return -1;
+    return ai - bi;
+  });
+
 export const projectCategories = [
   "All Projects",
+  "Agentic AI",
+  "Web & 3D",
   "Strategic Finance & BI",
   "Pricing & Econometrics",
-  "AI Agents & Modern Web",
   "Operations & Portals",
   "Data Science & EDA"
 ];

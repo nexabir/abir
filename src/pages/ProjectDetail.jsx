@@ -2,11 +2,13 @@ import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
-  ArrowLeft, Target, Settings, Award, CheckCircle, 
+  ArrowLeft, Target, Settings, Award, CheckCircle, Play,
   ExternalLink, FolderGit2, Code, Layers, BookOpen 
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import Loader from '../components/Loader';
+import ProjectDemo, { hasDemo } from '../components/ProjectDemo';
+import InteractiveArchitecture from '../components/InteractiveArchitecture';
 import { allProjects as fallbackProjects } from '../data/projectsData';
 
 const fadeUp = {
@@ -126,10 +128,20 @@ const ProjectDetail = ({ theme }) => {
         )}
 
         {/* Badge */}
-        <motion.div variants={fadeUp}>
+        <motion.div variants={fadeUp} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
           <span className="spotlight-project__badge featured-badge">
             {project.impact_badge || 'Case Study'}
           </span>
+          {project.category && (
+            <span style={{ fontSize: '0.8rem', padding: '4px 12px', borderRadius: '12px', background: 'var(--bg-panel)', border: '1px solid var(--border-color)', color: 'var(--accent)', fontWeight: 600 }}>
+              {project.category}
+            </span>
+          )}
+          {project.status && (
+            <span style={{ fontSize: '0.8rem', padding: '4px 12px', borderRadius: '12px', background: 'var(--accent-glow)', border: '1px solid var(--border-color)', color: 'var(--text-main)', fontWeight: 600 }}>
+              {project.status}
+            </span>
+          )}
         </motion.div>
 
         {/* Title */}
@@ -177,6 +189,17 @@ const ProjectDetail = ({ theme }) => {
         variants={staggerContainer}
         style={{ display: 'flex', flexDirection: 'column', gap: '0' }}
       >
+        {/* Interactive Demo */}
+        {hasDemo(project.id) && (
+          <motion.div variants={fadeUp} className="project-detail__section">
+            <div className="project-detail__section-icon">
+              <Play size={22} />
+              <h3>Try It — Interactive Demo</h3>
+            </div>
+            <ProjectDemo projectId={project.id} />
+          </motion.div>
+        )}
+
         {/* Problem Statement */}
         {project.problem && (
           <motion.div variants={fadeUp} className="project-detail__section">
@@ -203,6 +226,20 @@ const ProjectDetail = ({ theme }) => {
           </motion.div>
         )}
 
+        {/* System Architecture (interactive) */}
+        {Array.isArray(project.architecture) && project.architecture.length > 0 && (
+          <motion.div variants={fadeUp} className="project-detail__section">
+            <div className="project-detail__section-icon">
+              <Layers size={22} />
+              <h3>System Architecture</h3>
+            </div>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: '1rem' }}>
+              Tap a layer, or use Prev / Next to trace a request through the stack.
+            </p>
+            <InteractiveArchitecture layers={project.architecture} />
+          </motion.div>
+        )}
+
         {/* Impact Metrics */}
         {impactItems.length > 0 && (
           <motion.div variants={fadeUp} className="project-detail__section">
@@ -225,6 +262,26 @@ const ProjectDetail = ({ theme }) => {
             </div>
           </motion.div>
         )}
+
+        {/* Proof of Work */}
+        {Array.isArray(project.proof) && project.proof.length > 0 && (
+          <motion.div variants={fadeUp} className="project-detail__section">
+            <div className="project-detail__section-icon">
+              <BookOpen size={22} />
+              <h3>Proof of Work</h3>
+            </div>
+            <div className="project-detail__metrics">
+              {project.proof.map((item, i) => (
+                <div key={i} className="project-detail__metric">
+                  <div className="project-detail__metric-icon">
+                    <CheckCircle size={16} />
+                  </div>
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </motion.div>
 
       {/* Footer: Links */}
@@ -235,7 +292,7 @@ const ProjectDetail = ({ theme }) => {
         variants={fadeUp}
         className="project-detail__footer"
       >
-        {project.link && project.link !== '#' && (
+        {project.link && project.link !== '#' && project.link !== project.github_link && (
           <a 
             href={project.link} 
             target="_blank" 

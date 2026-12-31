@@ -17,66 +17,66 @@ import { allBlogs } from '../data/blogsData';
 
 const defaultServices = [
   {
-    title: "SME Web Services & Custom Web Dashboards",
-    tier: "Offer A • Web Engineering",
-    badge: "Built for SMEs Worldwide",
+    title: "Agent-Built Web App",
+    tier: "Offer A • Agentic Delivery",
+    badge: "Built with AI Agents",
     price: "$950 – $2,400",
     period: "project-based",
-    desc: "Bespoke, high-converting modern websites and interactive live web dashboards built specifically for small-to-medium businesses globally.",
+    desc: "A complete web app built with AI coding agents under my direction. I write the rules and the plan, check each step, and ship the result.",
     timeframe: "Delivered in 7 to 14 business days",
     deliverables: [
-      "Custom responsive business website or client portal built with modern web tech (React, Vite, fast CDN)",
-      "Interactive live web dashboard embedding real-time operational metrics and sales telemetry",
-      "Mobile-first, SEO-optimized architecture with automated lead capture & CRM contact routing",
-      "Admin CMS / database connection for seamless metric updates without touching code"
+      "Working app on a live URL: React / Vite frontend, Supabase database and login",
+      "AI coding workflow with a written skill file, small steps and a check for each step",
+      "Source code on your GitHub with a clear history and README",
+      "SEO basics: sitemap, robots.txt and llms.txt"
     ],
-    ctaText: "Build Your Web Service",
+    ctaText: "Plan Your App",
     featured: true
   },
   {
-    title: "Rapid BI & Analytics Audit",
-    tier: "Offer B • Quick Win",
-    badge: "3-5 Days Turnaround",
-    price: "$450 – $750",
-    period: "fixed fee",
-    desc: "Uncover hidden reporting bottlenecks, eliminate tracking discrepancies, and receive an actionable architecture blueprint.",
-    timeframe: "Delivered in 3 to 5 business days",
+    title: "In-App Assistant with Tools & Actions",
+    tier: "Offer B • Assistant",
+    badge: "Assistant with Tools",
+    price: "$700 – $1,800",
+    period: "project-based",
+    desc: "Add an assistant to your product or team app. It reads your data, sends alerts and runs actions from chat. I use rules or a large language model, whichever fits.",
+    timeframe: "Delivered in 1 to 2 weeks",
     deliverables: [
-      "Full audit of ad platforms (Meta, Google), GA4, CRM, and Excel reporting models",
-      "Root cause diagnosis of attribution, ROAS, and CAC calculation discrepancies",
-      "Fixed-scope technical recommendation report & recommended BI dashboard schema"
+      "Assistant panel inside your app: questions, briefs, alerts and action buttons",
+      "Tools that read your own data and run safe actions, such as mute, assign or open a record",
+      "Honest design: rule-based when an LLM is not needed, with the limits written down"
     ],
-    ctaText: "Request Audit",
+    ctaText: "Add an Assistant",
     featured: false
   },
   {
-    title: "Custom Power BI & Data Pipeline",
-    tier: "Offer C • Core BI Engagement",
-    badge: "Most Popular",
+    title: "LLM App with Grounded RAG",
+    tier: "Offer C • LLM & RAG",
+    badge: "Grounded Answers",
     price: "$1,200 – $2,800",
     period: "project-based",
-    desc: "Consolidate scattered data sources into automated, client-ready Power BI dashboards that refresh without manual intervention.",
+    desc: "A search and question-answering app that answers only from your records. Built with edge functions, a search step and strict context limits.",
     timeframe: "Delivered in 2 to 3 weeks",
     deliverables: [
-      "Automated multi-channel data ingestion & normalization pipeline (SQL / Python / Power Query)",
-      "Executive KPI dashboard + deep-dive operational and cohort analysis views",
-      "Interactive Loom video documentation, staff training, and 30-day post-delivery hypercare"
+      "Your rows or documents loaded into Supabase with a search index",
+      "Grounded answers with sources and a clear 'not in the records' fallback",
+      "Edge functions, prompt limits and a test set to check answer quality"
     ],
-    ctaText: "Discuss Your Dashboard",
+    ctaText: "Discuss Your LLM App",
     featured: false
   },
   {
-    title: "Fractional Analytics & Web Partner",
-    tier: "Offer D • Advisory Retainer",
+    title: "AI-Assisted Dashboard & Reporting",
+    tier: "Offer D • Data & BI Retainer",
     badge: "Dedicated Partner",
     price: "$800 – $1,600",
     period: "per month",
-    desc: "Ongoing decision support, web dashboard maintenance, reporting automation, and custom deep-dive analysis without full-time employee overhead.",
+    desc: "Ongoing dashboards, reporting automation and assistants on top of your data, with AI agents doing the heavy work under my review.",
     timeframe: "Month-to-month flexibility • 10-20 hrs/mo",
     deliverables: [
-      "Bi-weekly executive KPI reviews & proactive growth bottleneck identification",
-      "Continuous web dashboard and data model maintenance, new platform connectors, and metric updates",
-      "Priority response on ad-hoc analytical queries and board/investor presentation decks"
+      "Executive KPI dashboard and monthly reports that refresh without manual work",
+      "Assistant helpers: briefs, anomaly alerts and plain-language summaries",
+      "Priority response on data questions and board or investor decks"
     ],
     ctaText: "Explore Partnership",
     featured: false
@@ -162,13 +162,14 @@ const Admin = ({ theme }) => {
   const [snippet, setSnippet] = useState('');
   const [content, setContent] = useState('');
   const [image, setImage] = useState('');
+  const [category, setCategory] = useState('');
 
   // Site Content State (with Safety Defaults)
   const [siteContent, setSiteContent] = useState({
     hero: { 
-      badge: 'Data & Analytics Consultant',
-      title: 'Turning Fragmented Data into Clear Growth Decisions', 
-      subtitle: 'I help growing businesses and performance marketing agencies turn scattered ad spend, sales, and operational data into automated Power BI dashboards, actionable insights, and reliable monthly reports.' 
+      badge: 'Agentic Application Developer',
+      title: 'I Build Working Apps with AI Agents', 
+      subtitle: 'I use AI coding agents and in-app assistants to ship real products: the Marketing ERP App, Drillab, DPIE Student Forum, MisAIAgent and Heart-Plus.' 
     },
     sections: { 
       skills: [], 
@@ -194,6 +195,11 @@ const Admin = ({ theme }) => {
   }, []);
 
   const fetchAllData = async () => {
+    if (!supabase) {
+      setBlogs(allBlogs);
+      alert('Supabase is not connected. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+      return;
+    }
     setLoading(true);
     await Promise.all([
       fetchBlogs(),
@@ -206,8 +212,14 @@ const Admin = ({ theme }) => {
     const { data, error } = await supabase
       .from('site_content')
       .select('*');
-    
-    if (!error && data) {
+
+    if (error) {
+      console.error('Error fetching site content:', error);
+      alert('Could not load site content: ' + error.message);
+      return;
+    }
+
+    if (data) {
       const contentMap = {};
       data.forEach(item => {
         contentMap[item.id] = item.content;
@@ -266,13 +278,26 @@ const Admin = ({ theme }) => {
   };
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
+    if (supabase) await supabase.auth.signOut();
+  };
+
+  const saveBlogCategories = async (nextMap) => {
+    if (!supabase) return { error: { message: 'Supabase is not connected.' } };
+    const { error } = await supabase
+      .from('site_content')
+      .upsert({ id: 'blog_categories', content: nextMap });
+    if (!error) setSiteContent(prev => ({ ...prev, blog_categories: nextMap }));
+    return { error };
   };
 
   const handleSaveBlog = async (e) => {
     e.preventDefault();
+    if (!supabase) {
+      alert('Supabase is not connected. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+      return;
+    }
     setLoading(true);
-    
+
     const blogData = {
       title,
       snippet,
@@ -289,6 +314,12 @@ const Admin = ({ theme }) => {
     if (error) {
       alert('Error saving blog: ' + error.message);
     } else {
+      // The blogs table has no category column. Categories live in site_content -> blog_categories.
+      const nextMap = { ...(siteContent.blog_categories || {}) };
+      if (category.trim()) nextMap[String(blogData.id)] = category.trim();
+      else delete nextMap[String(blogData.id)];
+      const { error: catError } = await saveBlogCategories(nextMap);
+      if (catError) alert('Post saved, but the category did not save: ' + catError.message);
       setShowEditor(false);
       setEditingBlog(null);
       fetchBlogs();
@@ -303,23 +334,41 @@ const Admin = ({ theme }) => {
       setSnippet(blog.snippet);
       setContent(blog.content);
       setImage(blog.image);
+      setCategory((blog.category || (siteContent.blog_categories || {})[String(blog.id)] || ''));
     } else {
       setEditingBlog(null);
       setTitle('');
       setSnippet('');
       setContent('');
       setImage('');
+      setCategory('');
     }
     setShowEditor(true);
   };
 
   const deleteBlog = async (id) => {
+    if (!supabase) {
+      alert('Supabase is not connected. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+      return;
+    }
     if (window.confirm('Are you sure you want to delete this post?')) {
       const { error } = await supabase.from('blogs').delete().eq('id', id);
-      if (error) alert('Error deleting: ' + error.message);
-      else fetchBlogs();
+      if (error) {
+        alert('Error deleting: ' + error.message);
+        return;
+      }
+      const nextMap = { ...(siteContent.blog_categories || {}) };
+      delete nextMap[String(id)];
+      const { error: catError } = await saveBlogCategories(nextMap);
+      if (catError) alert('Post deleted, but the category row did not update: ' + catError.message);
+      fetchBlogs();
     }
   };
+
+  const blogCategoryOptions = Array.from(new Set([
+    ...allBlogs.map(b => b.category).filter(Boolean),
+    ...Object.values(siteContent.blog_categories || {}).filter(Boolean)
+  ])).sort();
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '250px 1fr', gap: '3rem' }}>
@@ -386,7 +435,10 @@ const Admin = ({ theme }) => {
                   </div>
                   <div style={{ flex: 1 }}>
                     <h4 style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.3rem' }}>{blog.title}</h4>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{new Date(blog.timestamp).toLocaleDateString()}</p>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                      {new Date(blog.timestamp).toLocaleDateString()}
+                      {(blog.category || (siteContent.blog_categories || {})[String(blog.id)]) ? ` • ${blog.category || siteContent.blog_categories[String(blog.id)]}` : ''}
+                    </p>
                   </div>
                   <div style={{ display: 'flex', gap: '0.8rem' }}>
                     <button onClick={() => openEditor(blog)} className="btn" style={{ padding: '8px', borderRadius: '8px' }} title="Edit"><Edit size={16} /></button>
@@ -403,6 +455,46 @@ const Admin = ({ theme }) => {
             <h3 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '2rem' }}>Site_Content_Editor</h3>
             
             <div style={{ display: 'grid', gap: '2rem' }}>
+              {/* Job Hunt Mode: Hide Every Price */}
+              <div className="glass-panel" style={{
+                padding: '1.5rem',
+                border: siteContent?.sections?.hidePricing ? '1px solid var(--accent)' : '1px solid var(--border-color)',
+                background: siteContent?.sections?.hidePricing ? 'var(--accent-glow)' : undefined
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                  <div>
+                    <h4 style={{ color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.1rem', fontWeight: 700 }}>
+                      <DollarSign size={18} /> JOB_HUNT_MODE: HIDE_ALL_PRICES
+                    </h4>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '6px', maxWidth: '620px' }}>
+                      {siteContent?.sections?.hidePricing
+                        ? "ON. The live site hides all prices: service cards show 'Tailored Scope' and the calculator hides every money field. Press PUSH_CHANGES_TO_PROD to save."
+                        : "OFF. Prices are visible on the live site. Turn this on during your job hunt to hide every price and rate."}
+                    </p>
+                  </div>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(siteContent?.sections?.hidePricing)}
+                      onChange={(e) => {
+                        const sections = siteContent?.sections || {};
+                        setSiteContent({
+                          ...siteContent,
+                          sections: {
+                            ...sections,
+                            hidePricing: e.target.checked
+                          }
+                        });
+                      }}
+                      style={{ width: '20px', height: '20px', accentColor: 'var(--accent)', cursor: 'pointer' }}
+                    />
+                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: siteContent?.sections?.hidePricing ? 'var(--accent)' : 'var(--text-muted)' }}>
+                      {siteContent?.sections?.hidePricing ? '✓ HIDE ALL PRICES (ON)' : 'SHOW PRICES (OFF)'}
+                    </span>
+                  </label>
+                </div>
+              </div>
+
               {/* Hero Section */}
               <div className="glass-panel" style={{ padding: '2rem' }}>
                 <h4 style={{ marginBottom: '1.5rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '10px' }}><Type size={18} /> HERO_SECTION</h4>
@@ -411,7 +503,7 @@ const Admin = ({ theme }) => {
                   <input 
                     className="admin-input" 
                     value={siteContent.hero?.badge || ''} 
-                    placeholder="e.g. Data & Analytics Consultant"
+                    placeholder="e.g. Agentic Application Developer"
                     onChange={e => setSiteContent({...siteContent, hero: {...siteContent.hero, badge: e.target.value}})}
                   />
                   <label style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>MAIN_HEADLINE</label>
@@ -466,52 +558,6 @@ const Admin = ({ theme }) => {
                   >
                     <Plus size={14} /> ADD_SERVICE_TIER
                   </button>
-                </div>
-
-                {/* Pricing Visibility Controller (Admin Controlled) */}
-                <div style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '1.25rem 1.5rem',
-                  background: siteContent?.sections?.hidePricing ? 'var(--accent-glow)' : 'var(--bg-panel)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: '12px',
-                  marginBottom: '1.5rem',
-                  flexWrap: 'wrap',
-                  gap: '1rem',
-                  transition: 'all 0.3s ease'
-                }}>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '8px', color: siteContent?.sections?.hidePricing ? 'var(--accent)' : 'var(--text-main)' }}>
-                      <DollarSign size={18} /> PRICING_VISIBILITY_MODE
-                    </div>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '4px' }}>
-                      {siteContent?.sections?.hidePricing
-                        ? "Pricing is currently HIDDEN on live site. Service cards display 'Custom Scope' with direct 'Contact with Me' lead capture."
-                        : "Pricing is currently VISIBLE on live site with transparent service tier price ranges ($450 - $2,800)."}
-                    </p>
-                  </div>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none' }}>
-                    <input 
-                      type="checkbox"
-                      checked={Boolean(siteContent?.sections?.hidePricing)}
-                      onChange={(e) => {
-                        const sections = siteContent?.sections || {};
-                        setSiteContent({
-                          ...siteContent,
-                          sections: {
-                            ...sections,
-                            hidePricing: e.target.checked
-                          }
-                        });
-                      }}
-                      style={{ width: '20px', height: '20px', accentColor: 'var(--accent)', cursor: 'pointer' }}
-                    />
-                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: siteContent?.sections?.hidePricing ? 'var(--accent)' : 'var(--text-muted)' }}>
-                      {siteContent?.sections?.hidePricing ? '✓ HIDE PRICING (CONTACT ONLY)' : 'SHOW TRANSPARENT PRICING'}
-                    </span>
-                  </label>
                 </div>
 
                 <div style={{ display: 'grid', gap: '1.5rem' }}>
@@ -919,7 +965,7 @@ const Admin = ({ theme }) => {
                       <Code size={20} /> FEATURED_CASE_STUDIES_MANAGER
                     </h4>
                     <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '4px' }}>
-                      Controls spotlight projects, full case studies, metrics, problem/approach, and images on the live site.
+                      Use "Add to Flagship" to pick the Flagship apps. The Spotlight view on the live site shows only the Flagship apps. Use the arrows to change their order.
                     </p>
                   </div>
                   <button 
@@ -992,6 +1038,19 @@ const Admin = ({ theme }) => {
                           </div>
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <button
+                              type="button"
+                              title="Show in Flagship (Spotlight)"
+                              onClick={() => updateProject('featured', !proj?.featured)}
+                              className="btn"
+                              style={{
+                                fontSize: '0.7rem', padding: '6px 10px',
+                                borderColor: proj?.featured ? 'var(--accent)' : 'var(--border-color)',
+                                color: proj?.featured ? 'var(--accent)' : 'var(--text-muted)'
+                              }}
+                            >
+                              <Sparkles size={12} /> {proj?.featured ? 'In Flagship' : 'Add to Flagship'}
+                            </button>
                             <button
                               title="Move Up"
                               disabled={idx === 0}
@@ -1212,12 +1271,20 @@ const Admin = ({ theme }) => {
 
               <button 
                 onClick={async () => {
-                  setLoading(true);
-                  for (const [id, content] of Object.entries(siteContent)) {
-                    await supabase.from('site_content').upsert({ id, content });
+                  if (!supabase) {
+                    alert('Supabase is not connected. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+                    return;
                   }
-                  alert('Site content updated successfully!');
+                  setLoading(true);
+                  // Save only the rows owned by this tab, so other rows (system_config, graphics) stay as they are.
+                  const ownedKeys = ['hero', 'sections', 'contact'];
+                  const results = await Promise.all(
+                    ownedKeys.map(id => supabase.from('site_content').upsert({ id, content: siteContent[id] }))
+                  );
                   setLoading(false);
+                  const failed = results.find(r => r.error);
+                  if (failed) alert('Save failed: ' + failed.error.message);
+                  else alert('Site content updated successfully!');
                 }} 
                 className="btn btn-primary" 
                 style={{ width: 'fit-content' }}
@@ -1285,10 +1352,15 @@ const Admin = ({ theme }) => {
 
               <button 
                 onClick={async () => {
+                  if (!supabase) {
+                    alert('Supabase is not connected. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+                    return;
+                  }
                   setLoading(true);
-                  await supabase.from('site_content').upsert({ id: 'system_config', content: systemConfig });
-                  alert('System configuration saved!');
+                  const { error } = await supabase.from('site_content').upsert({ id: 'system_config', content: systemConfig });
                   setLoading(false);
+                  if (error) alert('Save failed: ' + error.message);
+                  else alert('System configuration saved!');
                 }} 
                 className="btn btn-primary" 
                 style={{ width: 'fit-content' }}
@@ -1326,6 +1398,19 @@ const Admin = ({ theme }) => {
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>TITLE</label>
                   <input value={title} onChange={e => setTitle(e.target.value)} required className="admin-input" />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>CATEGORY</label>
+                  <input
+                    value={category}
+                    onChange={e => setCategory(e.target.value)}
+                    list="blog-category-options"
+                    placeholder="e.g. Agentic AI"
+                    className="admin-input"
+                  />
+                  <datalist id="blog-category-options">
+                    {blogCategoryOptions.map(c => <option key={c} value={c} />)}
+                  </datalist>
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>SNIPPET</label>
