@@ -4,7 +4,7 @@ import {
   Download, ArrowRight, Code, Link, ExternalLink, 
   LayoutGrid, ListFilter, Sparkles, Eye, Play, ArrowUpRight, CheckCircle,
   Mail, Calendar, Send, ShieldCheck, Clock, Zap, TrendingUp, Check,
-  Plus, Users, Target, DollarSign, Timer, BarChart3, Calculator, X,
+  Plus, Users, Target, Timer, BarChart3, Calculator, X,
   HelpCircle, MessageSquareQuote, FolderGit2, BookOpen, Terminal, 
   Search, Tag, Filter, Layers
 } from 'lucide-react';
@@ -196,7 +196,7 @@ const Dashboard = ({ theme }) => {
       experience: [], 
       services: defaultServices,
       clients: defaultClients,
-      hidePricing: false,
+      hidePricing: true,
       projects: allProjects
     },
     contact: {
@@ -383,8 +383,7 @@ const Dashboard = ({ theme }) => {
     ? siteData.sections.projects
     : allProjects;
 
-  // Job Hunt Mode: hide every price and money field on the public site.
-  const hidePrices = Boolean(siteData?.sections?.hidePricing);
+  // Job Hunt Mode is always on: every price and money field stays hidden.
 
   const filteredProjects = allCurrentProjects.filter(p => {
     const matchesCat = projectCategory === 'All Projects' || p.category === projectCategory;
@@ -623,17 +622,14 @@ const Dashboard = ({ theme }) => {
               textTransform: 'uppercase',
               backdropFilter: 'blur(10px)'
             }}>
-              {Boolean(siteData?.sections?.hidePricing) ? "Tailored Scopes & Direct Inquiry" : "Transparent Scopes & Pricing"}
+              Tailored Scopes & Direct Inquiry
             </span>
           </div>
           <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>
             Agentic <span className="text-accent">Engagement Models</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            {Boolean(siteData?.sections?.hidePricing)
-              ? "Agent-built apps, in-app assistants and LLM tools, scoped to your exact goal."
-              : "Fixed-scope agentic builds: web apps made with AI agents, assistants with tools, and LLM apps with RAG."
-            }
+            Agent-built apps, in-app assistants and LLM tools, scoped to your exact goal.
           </p>
         </motion.div>
 
@@ -668,21 +664,14 @@ const Dashboard = ({ theme }) => {
 
               <h3 className="service-card__title">{service.title}</h3>
 
-              {Boolean(siteData?.sections?.hidePricing) ? (
-                <div className="service-card__pricing" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span className="service-card__price" style={{ fontSize: '1.25rem', color: 'var(--accent)' }}>
-                    Tailored Scope
-                  </span>
-                  <span className="service-card__period" style={{ fontSize: '0.85rem', opacity: 0.85 }}>
-                    • Direct Inquiry
-                  </span>
-                </div>
-              ) : (
-                <div className="service-card__pricing">
-                  <span className="service-card__price">{service.price}</span>
-                  {service.period && <span className="service-card__period">/ {service.period}</span>}
-                </div>
-              )}
+              <div className="service-card__pricing" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="service-card__price" style={{ fontSize: '1.25rem', color: 'var(--accent)' }}>
+                  Tailored Scope
+                </span>
+                <span className="service-card__period" style={{ fontSize: '0.85rem', opacity: 0.85 }}>
+                  • Direct Inquiry
+                </span>
+              </div>
 
               <p className="service-card__desc">{service.desc}</p>
 
@@ -709,16 +698,14 @@ const Dashboard = ({ theme }) => {
                     contactEl.scrollIntoView({ behavior: 'smooth' });
                     setContactForm(prev => ({
                       ...prev,
-                      message: Boolean(siteData?.sections?.hidePricing)
-                        ? `Hi Abir, I'd like to discuss our requirements for the "${service.title}" engagement. Here is an overview of our project scope: `
-                        : `Hi Abir, I'm interested in discussing the "${service.title}" (${service.price}). Here are our requirements: `
+                      message: `Hi Abir, I'd like to discuss our requirements for the "${service.title}" engagement. Here is an overview of our project scope: `
                     }));
                   }
                 }}
                 className={`btn ${service.featured ? 'btn-primary' : ''}`}
                 style={{ width: '100%', justifyContent: 'center', borderRadius: '50px', padding: '0.9rem' }}
               >
-                {Boolean(siteData?.sections?.hidePricing) ? 'Contact with Me' : (service.ctaText || 'Get Started')} <ArrowRight size={16} />
+                Contact with Me <ArrowRight size={16} />
               </button>
             </motion.div>
           ))}
@@ -782,25 +769,6 @@ const Dashboard = ({ theme }) => {
               </div>
             </div>
 
-            {!hidePrices && (
-              <div className="roi-calculator__field">
-                <label>Effective Hourly Cost per Person (USD)</label>
-                <div className="field-value">${roiInputs.rate} / hr</div>
-                <input 
-                  type="range" 
-                  min="20" 
-                  max="200" 
-                  step="5" 
-                  value={roiInputs.rate}
-                  onChange={e => setRoiInputs(prev => ({ ...prev, rate: Number(e.target.value) }))}
-                />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                  <span>$20</span>
-                  <span>$200</span>
-                </div>
-              </div>
-            )}
-
             <div className="roi-calculator__field">
               <label>People on the Team</label>
               <div className="field-value">{roiInputs.clients} people</div>
@@ -822,8 +790,6 @@ const Dashboard = ({ theme }) => {
           {/* Dynamic Results */}
           {(() => {
             const monthlyHoursSaved = Math.round(roiInputs.hours * 0.7);
-            const monthlyCostSaved = monthlyHoursSaved * roiInputs.rate;
-            const annualSavings = monthlyCostSaved * 12;
             const hoursPerPerson = roiInputs.clients > 0 ? Math.round((roiInputs.hours * 0.7) / roiInputs.clients) : 0;
             return (
               <div className="roi-calculator__results">
@@ -832,20 +798,6 @@ const Dashboard = ({ theme }) => {
                   <div className="roi-result-card__value">{monthlyHoursSaved} hrs</div>
                   <div className="roi-result-card__label">Hours Saved Monthly</div>
                 </div>
-                {!hidePrices && (
-                  <>
-                    <div className="roi-result-card">
-                      <div className="roi-result-card__icon"><DollarSign size={24} /></div>
-                      <div className="roi-result-card__value">${monthlyCostSaved.toLocaleString()}</div>
-                      <div className="roi-result-card__label">Monthly Cost Recovered</div>
-                    </div>
-                    <div className="roi-result-card">
-                      <div className="roi-result-card__icon"><TrendingUp size={24} /></div>
-                      <div className="roi-result-card__value">${annualSavings.toLocaleString()}</div>
-                      <div className="roi-result-card__label">Projected Annual Savings</div>
-                    </div>
-                  </>
-                )}
                 <div className="roi-result-card">
                   <div className="roi-result-card__icon"><BarChart3 size={24} /></div>
                   <div className="roi-result-card__value">{hoursPerPerson} hrs</div>
@@ -863,12 +815,9 @@ const Dashboard = ({ theme }) => {
                 if (el) {
                   el.scrollIntoView({ behavior: 'smooth' });
                   const monthlyHoursSaved = Math.round(roiInputs.hours * 0.7);
-                  const monthlyCostSaved = monthlyHoursSaved * roiInputs.rate;
                   setContactForm(prev => ({
                     ...prev,
-                    message: hidePrices
-                      ? `Hi Abir, based on my calculator results (${monthlyHoursSaved} hrs/mo saved across ${roiInputs.clients} people), I'd like to discuss an assistant or agent build for my team. We spend ${roiInputs.hours} hrs/mo on manual work.`
-                      : `Hi Abir, based on my calculator results (${monthlyHoursSaved} hrs/mo saved, $${monthlyCostSaved.toLocaleString()}/mo recovered), I'd like to discuss an assistant or agent build for my team. We spend ${roiInputs.hours} hrs/mo on manual work across ${roiInputs.clients} people.`
+                    message: `Hi Abir, based on my calculator results (${monthlyHoursSaved} hrs/mo saved across ${roiInputs.clients} people), I'd like to discuss an assistant or agent build for my team. We spend ${roiInputs.hours} hrs/mo on manual work.`
                   }));
                 }
               }}

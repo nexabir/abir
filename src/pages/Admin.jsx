@@ -455,44 +455,14 @@ const Admin = ({ theme }) => {
             <h3 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '2rem' }}>Site_Content_Editor</h3>
             
             <div style={{ display: 'grid', gap: '2rem' }}>
-              {/* Job Hunt Mode: Hide Every Price */}
-              <div className="glass-panel" style={{
-                padding: '1.5rem',
-                border: siteContent?.sections?.hidePricing ? '1px solid var(--accent)' : '1px solid var(--border-color)',
-                background: siteContent?.sections?.hidePricing ? 'var(--accent-glow)' : undefined
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                  <div>
-                    <h4 style={{ color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.1rem', fontWeight: 700 }}>
-                      <DollarSign size={18} /> JOB_HUNT_MODE: HIDE_ALL_PRICES
-                    </h4>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '6px', maxWidth: '620px' }}>
-                      {siteContent?.sections?.hidePricing
-                        ? "ON. The live site hides all prices: service cards show 'Tailored Scope' and the calculator hides every money field. Press PUSH_CHANGES_TO_PROD to save."
-                        : "OFF. Prices are visible on the live site. Turn this on during your job hunt to hide every price and rate."}
-                    </p>
-                  </div>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none' }}>
-                    <input
-                      type="checkbox"
-                      checked={Boolean(siteContent?.sections?.hidePricing)}
-                      onChange={(e) => {
-                        const sections = siteContent?.sections || {};
-                        setSiteContent({
-                          ...siteContent,
-                          sections: {
-                            ...sections,
-                            hidePricing: e.target.checked
-                          }
-                        });
-                      }}
-                      style={{ width: '20px', height: '20px', accentColor: 'var(--accent)', cursor: 'pointer' }}
-                    />
-                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: siteContent?.sections?.hidePricing ? 'var(--accent)' : 'var(--text-muted)' }}>
-                      {siteContent?.sections?.hidePricing ? '✓ HIDE ALL PRICES (ON)' : 'SHOW PRICES (OFF)'}
-                    </span>
-                  </label>
-                </div>
+              {/* Job Hunt Mode: always on, hides every price */}
+              <div className="glass-panel" style={{ padding: '1.5rem', border: '1px solid var(--accent)', background: 'var(--accent-glow)' }}>
+                <h4 style={{ color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.1rem', fontWeight: 700 }}>
+                  <DollarSign size={18} /> JOB_HUNT_MODE: HIDE_ALL_PRICES
+                </h4>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '6px', maxWidth: '620px' }}>
+                  ON (locked). The live site always hides all prices: service cards show 'Tailored Scope' and the calculator hides every money field. This mode cannot be turned off.
+                </p>
               </div>
 
               {/* Hero Section */}
@@ -621,33 +591,6 @@ const Admin = ({ theme }) => {
                               onChange={e => {
                                 const updated = [...(Array.isArray(siteContent?.sections?.services) ? siteContent.sections.services : defaultServices)];
                                 updated[sIdx].tier = e.target.value;
-                                setSiteContent({ ...siteContent, sections: { ...siteContent.sections, services: updated } });
-                              }} 
-                            />
-                          </div>
-                        </div>
-
-                        <div className="admin-project-card__row">
-                          <div className="admin-field">
-                            <label>Price Display (e.g. $450 – $750)</label>
-                            <input 
-                              className="admin-input" 
-                              value={srv.price || ''} 
-                              onChange={e => {
-                                const updated = [...(Array.isArray(siteContent?.sections?.services) ? siteContent.sections.services : defaultServices)];
-                                updated[sIdx].price = e.target.value;
-                                setSiteContent({ ...siteContent, sections: { ...siteContent.sections, services: updated } });
-                              }} 
-                            />
-                          </div>
-                          <div className="admin-field">
-                            <label>Billing Period (e.g. fixed fee, project-based, per month)</label>
-                            <input 
-                              className="admin-input" 
-                              value={srv.period || ''} 
-                              onChange={e => {
-                                const updated = [...(Array.isArray(siteContent?.sections?.services) ? siteContent.sections.services : defaultServices)];
-                                updated[sIdx].period = e.target.value;
                                 setSiteContent({ ...siteContent, sections: { ...siteContent.sections, services: updated } });
                               }} 
                             />
@@ -1278,8 +1221,12 @@ const Admin = ({ theme }) => {
                   setLoading(true);
                   // Save only the rows owned by this tab, so other rows (system_config, graphics) stay as they are.
                   const ownedKeys = ['hero', 'sections', 'contact'];
+                  const contentToSave = {
+                    ...siteContent,
+                    sections: { ...(siteContent.sections || {}), hidePricing: true }
+                  };
                   const results = await Promise.all(
-                    ownedKeys.map(id => supabase.from('site_content').upsert({ id, content: siteContent[id] }))
+                    ownedKeys.map(id => supabase.from('site_content').upsert({ id, content: contentToSave[id] }))
                   );
                   setLoading(false);
                   const failed = results.find(r => r.error);
