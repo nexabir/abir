@@ -2,6 +2,7 @@
 // The flagship apps come first and are the only featured projects (Spotlight view).
 import { createClient } from '@supabase/supabase-js';
 import { allProjects } from '../src/data/projectsData.js';
+import { signInAdmin } from './_adminAuth.mjs';
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || 'https://swfyalqcopygvzpvlfcl.supabase.co',
@@ -9,14 +10,7 @@ const supabase = createClient(
 );
 
 async function run() {
-  const { error: authErr } = await supabase.auth.signInWithPassword({
-    email: 'nexabir@gmail.com',
-    password: '1234567890'
-  });
-  if (authErr) {
-    console.error('Auth failed:', authErr.message);
-    process.exit(1);
-  }
+  await signInAdmin(supabase);
 
   const { data: row, error: readErr } = await supabase
     .from('site_content')

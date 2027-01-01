@@ -1,21 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
+import { signInAdmin } from './_adminAuth.mjs';
 
 const supabaseUrl = 'https://swfyalqcopygvzpvlfcl.supabase.co';
 const supabaseAnonKey = 'sb_publishable_VL6vP56l4txXVIKAtztNQQ_QUCI8LTm';
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 async function upload() {
-  console.log('Authenticating with admin account: nexabir@gmail.com ...');
-  const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-    email: 'nexabir@gmail.com',
-    password: '1234567890'
-  });
-
-  if (authError) {
-    console.error('Authentication failed:', authError.message);
-    process.exit(1);
-  }
-
+  const authData = await signInAdmin(supabase);
   console.log('Logged in successfully as admin (User ID:', authData.user.id, ')');
 
   const { data: current, error: fetchErr } = await supabase

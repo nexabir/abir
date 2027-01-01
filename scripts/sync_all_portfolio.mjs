@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { allProjects } from '../src/data/projectsData.js';
 import { allBlogs } from '../src/data/blogsData.js';
+import { signInAdmin } from './_adminAuth.mjs';
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL || 'https://swfyalqcopygvzpvlfcl.supabase.co';
 const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_VL6vP56l4txXVIKAtztNQQ_QUCI8LTm';
@@ -10,17 +11,9 @@ async function syncAll() {
   console.log('🔄 Syncing Portfolio: 23 Projects and 24 Blog Case Studies to Supabase...');
 
   try {
-    // 1. Authenticate if admin credentials available
-    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-      email: 'nexabir@gmail.com',
-      password: '1234567890'
-    });
-
-    if (authError) {
-      console.warn('⚠️ Admin auth login skipped / error:', authError.message);
-    } else {
-      console.log('✅ Authenticated successfully as admin:', authData.user.email);
-    }
+    // 1. Sign in as admin (credentials come from the environment)
+    const authData = await signInAdmin(supabase);
+    console.log('✅ Authenticated successfully as admin:', authData.user.email);
 
     // 2. Fetch current sections to preserve existing services, clients, and settings
     const { data: current, error: fetchErr } = await supabase

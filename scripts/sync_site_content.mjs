@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { signInAdmin } from './_adminAuth.mjs';
 
 const supabaseUrl = 'https://swfyalqcopygvzpvlfcl.supabase.co';
 const supabaseAnonKey = 'sb_publishable_VL6vP56l4txXVIKAtztNQQ_QUCI8LTm';
@@ -56,16 +57,7 @@ const defaultServices = [
 ];
 
 async function sync() {
-  console.log('Authenticating with Supabase admin account...');
-  const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-    email: 'nexabir@gmail.com',
-    password: '1234567890'
-  });
-
-  if (authError) {
-    console.error('Auth error:', authError.message);
-    process.exit(1);
-  }
+  const authData = await signInAdmin(supabase);
   console.log('Logged in successfully (User ID:', authData.user.id, ')');
 
   // 1. Sync Hero

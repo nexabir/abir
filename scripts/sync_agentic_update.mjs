@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { allProjects } from '../src/data/projectsData.js';
 import { allBlogs } from '../src/data/blogsData.js';
+import { signInAdmin } from './_adminAuth.mjs';
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL || 'https://swfyalqcopygvzpvlfcl.supabase.co',
@@ -98,14 +99,7 @@ const services = [
 ];
 
 async function run() {
-  const { data: auth, error: authErr } = await supabase.auth.signInWithPassword({
-    email: 'nexabir@gmail.com',
-    password: '1234567890'
-  });
-  if (authErr) {
-    console.error('Auth failed:', authErr.message);
-    process.exit(1);
-  }
+  const auth = await signInAdmin(supabase);
   console.log('Signed in as', auth.user.email);
 
   // 1. Hero
