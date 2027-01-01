@@ -6,6 +6,7 @@ import {
 import './Home.css';
 import { PROFILE, FACTS, PROJECTS, SKILLS, OFFERS, CLIENT_LOGOS } from '../data/profile';
 import { CV } from '../data/cv';
+import ExperienceExplorer from '../components/ExperienceExplorer';
 
 const ICONS = {
   Bot, Cpu, Database, BarChart3, Code, Sparkles, Target, ShieldCheck, Layers,
@@ -15,23 +16,6 @@ const ICONS = {
 const SKILL_ICONS = ['Database', 'BarChart3', 'Briefcase', 'Bot'];
 const OFFER_ICONS = ['Rocket', 'Bot', 'LayoutDashboard'];
 const FACT_ICONS = ['Briefcase', 'Award', 'GraduationCap', 'MapPin'];
-
-// Timeline runs from Jan 2020 to Jan 2027; the current role runs to the present.
-const TIMELINE_START = 2020 * 12;
-const TIMELINE_END = 2027 * 12;
-const monthIndex = (ym) => {
-  const [y, m] = ym.split('-').map(Number);
-  return y * 12 + (m - 1);
-};
-const barStyle = (job) => {
-  const start = monthIndex(job.start);
-  const end = job.end ? monthIndex(job.end) : TIMELINE_END;
-  const total = TIMELINE_END - TIMELINE_START;
-  return {
-    left: `${((start - TIMELINE_START) / total) * 100}%`,
-    width: `${((end - start) / total) * 100}%`,
-  };
-};
 
 const PROCESS = [
   { title: 'Set the goal', text: 'Define the problem, the data and the rules.' },
@@ -91,37 +75,7 @@ const Home = () => (
     <section id="experience" className="home-section">
       <h2>Experience</h2>
 
-      <div className="home-gantt" aria-label="Career timeline, 2020 to 2027">
-        <div className="home-gantt__years">
-          <span />
-          <div className="home-gantt__ticks">
-            {[2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027].map((y) => (
-              <span key={y}>{y}</span>
-            ))}
-          </div>
-        </div>
-        {CV.experience.map((job) => (
-          <div key={`bar-${job.role}-${job.org}`} className="home-gantt__row">
-            <span className="home-gantt__label">{job.org}</span>
-            <div className="home-gantt__track">
-              <span className="home-gantt__bar" style={barStyle(job)} title={job.period} />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="home-timeline">
-        {CV.experience.map((job) => (
-          <article key={`${job.role}-${job.org}`} className="home-card">
-            <p className="home-card__period">{job.period}</p>
-            <h3>{job.role}</h3>
-            <p className="home-card__meta">{job.org}{job.dept ? ` · ${job.dept}` : ''} · {job.location}</p>
-            <ul>
-              {job.points.map((point, i) => <li key={i}>{point}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
+      <ExperienceExplorer />
 
       <div className="home-grid-3">
         <article className="home-card">
