@@ -6,7 +6,7 @@ import Admin from './pages/Admin';
 import AdminBlogs from './pages/AdminBlogs';
 import Login from './pages/Login';
 import BlogPost from './pages/BlogPost';
-import ProjectDetail from './pages/ProjectDetail';
+import ProjectPage from './pages/ProjectPage';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Terms from './pages/Terms';
 import Loader from './components/Loader';
@@ -155,10 +155,10 @@ function App() {
           } 
         />
         <Route 
-          path="/project/:index" 
+          path="/project/:slug" 
           element={
             <Layout theme={theme} toggleTheme={toggleTheme} config={systemConfig}>
-              <ProjectDetail theme={theme} />
+              <ProjectPage theme={theme} />
             </Layout>
           } 
         />

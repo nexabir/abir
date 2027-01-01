@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
+import { detailForProject } from '../data/projectDetails';
 import {
   Download, Mail, ExternalLink, MapPin, GraduationCap, Award, BookOpen, Briefcase,
   Bot, Cpu, Database, BarChart3, Code, Sparkles, Target, ShieldCheck, Layers,
@@ -180,6 +182,7 @@ const Home = () => {
       <div className="home-grid-3">
         {PROJECTS.map((project) => {
           const Icon = ICONS[project.icon] || Layers;
+          const detail = detailForProject(project);
           return (
             <article key={project.title} className="home-card home-project">
               {project.image ? (
@@ -209,6 +212,12 @@ const Home = () => {
                   <a href={project.code} target="_blank" rel="noopener noreferrer">
                     Code <ExternalLink size={13} />
                   </a>
+                )}
+                {detail && (project.live || project.code) && ' · '}
+                {detail && (
+                  <Link to={`/project/${detail.id}`}>
+                    Case study →
+                  </Link>
                 )}
               </p>
             </article>

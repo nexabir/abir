@@ -22,6 +22,17 @@ Education: Executive MBA in MIS, University of Dhaka (2026); MSc in Mathematics,
 - DPIE Student Forum: alumni community platform for Dinajpur Polytechnic Institute, at dpiexstudentforum.com. Live.
 - Ignite Lab: virtual training platform with an interactive 3D drill-lab module. In development.
 
+## Project pages
+
+- Marketing ERP App: https://nexabir.com/project/marketing-erp-app/
+- Drillab: https://nexabir.com/project/drillab/
+- DPIE Student Forum: https://nexabir.com/project/dpiex-student-forum/
+- Multi-Company Financial Dashboard: https://nexabir.com/project/strategic-financial-dashboard/
+- MisAIAgent: https://nexabir.com/project/misaiagent/
+- Ignite Lab: https://nexabir.com/project/ignite-lab/
+
+Each project page lists the components, how it was made, the problems it solves, and an indicative cost and time.
+
 ## Services
 
 - AI-built web app: a complete web app (React / Vite frontend, Supabase database and login), delivered in about 7 to 14 business days.

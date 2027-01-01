@@ -10,7 +10,7 @@ Open it at https://search.google.com/search-console and sign in with the Google 
 
 1. **Sitemaps** (left menu)
    - `https://nexabir.com/sitemap.xml` should show **Success**.
-   - "Discovered pages" should be 13 (home, Privacy, Terms and the 10 blog posts). It should rise when you add posts and you update `public/sitemap.xml`.
+   - "Discovered pages" should be 19 (home, the 6 project pages, Privacy, Terms and the 10 blog posts). It should rise when you add posts and you update `public/sitemap.xml`.
    - "Last read" should update after Google rereads the sitemap. It can take days.
 
 2. **Pages** (under Indexing)
@@ -25,7 +25,7 @@ Open it at https://search.google.com/search-console and sign in with the Google 
 
 Use this only for an important page that changed, such as the home page or a new post. You do not need it for every post.
 
-1. Paste the full URL in the search box at the top (for example `https://nexabir.com/blog/1798761600000/`).
+1. Paste the full URL in the search box at the top (for example `https://nexabir.com/project/marketing-erp-app/`).
 2. If the page is not indexed, click **Request indexing**.
 3. Wait for "Indexing requested". Google limits how many requests you can make per day, so do not repeat requests.
 

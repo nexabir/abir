@@ -1,18 +1,19 @@
 // Prerenders the public pages into dist/ so search engines receive real HTML.
-// Runs after `vite build`. Uses the Microsoft Edge install on this machine in
+// Runs after `vite build`. Uses the Chrome or Microsoft Edge install on this machine in
 // headless mode to render each route after its data has loaded.
 //
 //   node scripts/prerender.mjs
 //
-// Routes: /, /privacy, /terms and one page per blog post (post list read from Supabase
-// with the public anon key in .env). Project pages are not prerendered; they are not linked.
+// Routes: /, one page per project (/project/<id>), /privacy, /terms and one page per blog post
+// (post list read from Supabase with the public anon key in .env).
 
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync, openSync, closeSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync, openSync, closeSync, renameSync, cpSync } from 'node:fs';
 import { join, extname, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { projectDetails } from '../src/data/projectDetails.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -20,11 +21,18 @@ const DIST = join(ROOT, 'dist');
 // without needing a browser. Regenerate after blog posts or home content change.
 const OUT = join(ROOT, 'prerendered');
 const PORT = 4179;
+// Chrome first: on some machines headless Edge exits without writing the page.
 const BROWSER_CANDIDATES = [
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
 ];
+
+// The browser can hold files open for a moment after it exits. A failed cleanup is not fatal.
+const safeRm = (target) => {
+  try { rmSync(target, { recursive: true, force: true }); } catch { /* leave it for the OS temp cleanup */ }
+};
 
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -103,10 +111,13 @@ const main = async () => {
   if (!existsSync(join(DIST, 'index.html'))) throw new Error('dist/ not found. Run vite build first.');
   const browser = findBrowser();
   const ids = await fetchBlogIds();
-  const routes = ['/', '/privacy', '/terms', ...ids.map((id) => `/blog/${id}`)];
+  const projectRoutes = projectDetails.map((p) => `/project/${p.id}`);
+  const routes = ['/', ...projectRoutes, '/privacy', '/terms', ...ids.map((id) => `/blog/${id}`)];
   const server = await serve();
 
-  rmSync(OUT, { recursive: true, force: true });
+  // Render into a new folder first. prerendered/ keeps its old pages if this run fails.
+  const NEXT = join(ROOT, 'prerendered-next');
+  rmSync(NEXT, { recursive: true, force: true });
   let ok = 0;
   const failed = [];
   try {
@@ -115,7 +126,7 @@ const main = async () => {
         const html = await renderRoute(browser, route);
         // Only keep real pages: the SPA shell has an empty root.
         if (!/<div id="root">\s*<\/div>|<div id="root"><\/div>/.test(html) && html.includes('id="root"')) {
-          const outDir = route === '/' ? OUT : join(OUT, route);
+          const outDir = route === '/' ? NEXT : join(NEXT, route);
           mkdirSync(outDir, { recursive: true });
           writeFileSync(join(outDir, 'index.html'), '<!DOCTYPE html>' + html.replace(/^<!DOCTYPE html>/i, ''), 'utf8');
           ok++;
@@ -131,9 +142,22 @@ const main = async () => {
     }
   } finally {
     server.close();
-    rmSync(PROFILE, { recursive: true, force: true });
+    safeRm(PROFILE);
+  }
+  if (ok > 0) {
+    rmSync(OUT, { recursive: true, force: true });
+    try {
+      renameSync(NEXT, OUT);
+    } catch {
+      // Windows can refuse a folder rename for a moment. Copy the files instead.
+      cpSync(NEXT, OUT, { recursive: true });
+      rmSync(NEXT, { recursive: true, force: true });
+    }
+  } else {
+    rmSync(NEXT, { recursive: true, force: true });
   }
   console.log(`prerendered ${ok} of ${routes.length} routes`);
+  if (ok === 0) throw new Error('No pages were rendered. prerendered/ was not changed.');
   if (failed.length) {
     console.warn(`not rendered: ${failed.join(', ')}. The site will still serve these with the app shell.`);
   }
