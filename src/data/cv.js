@@ -11,6 +11,7 @@ export const CV = {
       org: 'AKIJ Resource Ltd.',
       dept: 'Marketing Department',
       location: 'Dhaka',
+      start: '2026-08', end: null,
       period: 'Aug 2026 – Present',
       points: [
         'Analyse market, sales and competitor data to find growth opportunities and support marketing strategy decisions.',
@@ -24,6 +25,7 @@ export const CV = {
       org: 'Anwar Group & Industries',
       dept: 'Head Office',
       location: 'Dhaka',
+      start: '2025-12', end: '2026-08',
       period: 'Dec 2025 – Aug 2026',
       points: [
         'Ran business research, system automation, business analysis and app development for Anwar Ispat Ltd and Anwar Cement Ltd.',
@@ -34,6 +36,7 @@ export const CV = {
       role: 'Instructor',
       org: 'Daffodil Polytechnic Institute',
       location: 'Dhaka',
+      start: '2023-03', end: '2025-11',
       period: 'Mar 2023 – Nov 2025',
       points: [
         'Collected and analysed student and parent data to assess satisfaction and identify market trends.',
@@ -44,6 +47,7 @@ export const CV = {
       role: 'Public Relations Officer',
       org: 'LearnTime',
       location: 'Rajshahi',
+      start: '2020-02', end: '2023-03',
       period: 'Feb 2020 – Mar 2023',
       points: [
         'Collected and analysed student and parent data to assess satisfaction and identify market trends.',

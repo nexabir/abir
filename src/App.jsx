@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
-import Dashboard from './pages/Dashboard';
+import Home from './pages/Home';
 import Admin from './pages/Admin';
 import Login from './pages/Login';
 import BlogPost from './pages/BlogPost';
@@ -116,7 +116,7 @@ function App() {
           path="/" 
           element={
             <Layout theme={theme} toggleTheme={toggleTheme} config={systemConfig}>
-              <Dashboard theme={theme} config={systemConfig} />
+              <Home />
             </Layout>
           } 
         />
