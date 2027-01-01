@@ -54,7 +54,7 @@ export const saveSiteContent = async (content) => {
   if (!supabase) throw new Error('Supabase is not connected.');
   const { error } = await supabase
     .from('site_content')
-    .upsert({ id: CONTENT_ID, content, updated_at: new Date().toISOString() });
+    .upsert({ id: CONTENT_ID, content });
   if (error) throw error;
 };
 
