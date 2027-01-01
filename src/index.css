@@ -8,6 +8,10 @@
   --text-muted: #a1a1aa;
   --accent: #eab308; /* Yellow */
   --accent-glow: rgba(234, 179, 8, 0.2);
+  --accent-contrast: #000000; /* Text on top of the accent color */
+  --status-text: #4ade80;
+  --status-bg: rgba(34, 197, 94, 0.1);
+  --status-border: rgba(34, 197, 94, 0.25);
   --border-color: rgba(255, 255, 255, 0.1);
   --sidebar-bg: #0a0a0a;
 }
@@ -20,6 +24,10 @@
   --text-muted: #64748b;
   --accent: #800000; /* Smooth Maroon */
   --accent-glow: rgba(128, 0, 0, 0.15);
+  --accent-contrast: #ffffff; /* White text reads well on maroon */
+  --status-text: #166534;
+  --status-bg: rgba(22, 163, 74, 0.1);
+  --status-border: rgba(22, 163, 74, 0.3);
   --border-color: rgba(0, 0, 0, 0.08);
   --sidebar-bg: #ffffff;
 }

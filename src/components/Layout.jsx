@@ -281,11 +281,11 @@ const Layout = ({ children, theme, toggleTheme }) => {
               alignItems: 'center', 
               gap: '8px', 
               padding: '6px 14px', 
-              background: 'rgba(34, 197, 94, 0.1)', 
-              border: '1px solid rgba(34, 197, 94, 0.25)', 
+              background: 'var(--status-bg)', 
+              border: '1px solid var(--status-border)',
               borderRadius: '20px',
               fontSize: '0.75rem',
-              color: '#4ade80',
+              color: 'var(--status-text)',
               fontWeight: 600
             }}>
               <span style={{ 
