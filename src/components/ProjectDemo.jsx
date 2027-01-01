@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Send, Check, X, Search, RotateCcw, Bot } from 'lucide-react';
 
 // Small hands-on demos for the flagship apps.

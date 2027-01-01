@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 const ParticleNetwork = ({ theme, config }) => {
   const pointsRef = useRef();
-  const { viewport, mouse } = useThree();
+  const { viewport } = useThree();
   const particleCount = Math.min(config?.particles?.count || 100, 1000);
   const flowSpeed = config?.particles?.speed || 0.5;
   const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });

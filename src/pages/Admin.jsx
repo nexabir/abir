@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Settings as SettingsIcon, Save, RefreshCw, Key, 
+  Settings as SettingsIcon, Save, 
   FileText, Plus, Edit, Trash2, LogOut, Layout, 
-  Image as ImageIcon, Check, X, AlertCircle, Type, 
+  X, Type, 
   Activity, Sliders, Globe, Briefcase, Code,
   ChevronUp, ChevronDown, Target, Award, ExternalLink, FolderGit2,
-  Calendar, Mail, Clock, Sparkles, Layers, DollarSign
+  Calendar, Sparkles, DollarSign
 } from 'lucide-react';
 
 import ReactQuill from 'react-quill-new';
@@ -150,7 +150,7 @@ const defaultClients = [
   }
 ];
 
-const Admin = ({ theme }) => {
+const Admin = () => {
   const [activeTab, setActiveTab] = useState('blogs');
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -189,10 +189,6 @@ const Admin = ({ theme }) => {
     branding: { font: 'Inter', favicon: '/favicon.svg' },
     defaultTheme: 'dark'
   });
-
-  useEffect(() => {
-    fetchAllData();
-  }, []);
 
   const fetchAllData = async () => {
     if (!supabase) {
@@ -364,6 +360,12 @@ const Admin = ({ theme }) => {
       fetchBlogs();
     }
   };
+
+  // Load everything once on mount. fetchAllData is recreated each render, so it is left out of the deps on purpose.
+  useEffect(() => {
+    fetchAllData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const blogCategoryOptions = Array.from(new Set([
     ...allBlogs.map(b => b.category).filter(Boolean),

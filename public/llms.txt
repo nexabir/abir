@@ -1,0 +1,36 @@
+# Md. Abir Ul Islam: Agentic Application Developer
+
+> I build working web apps with AI coding agents (Lovable, Claude Code) and add in-app assistants and LLM search (grounded RAG) where they fit. I set the goal and the rules, direct the agent in small steps, check each result and ship the app.
+
+Site: https://nexabir.com/
+Sitemap: https://nexabir.com/sitemap.xml
+Work is remote, for clients in the US, UK and worldwide.
+
+## Flagship apps
+
+- Marketing ERP App: single-file PWA for a marketing team (15 views, Supabase login with row-level security, live chat, KPI and revenue reports, and MAYA, a rule-based in-app assistant). Live.
+- Drillab: robotics and AI lab platform built with Lovable (events, programs, registrations, member portal, admin panel, Supabase edge functions). Live.
+- DPIE Student Forum: alumni community platform for Dinajpur Polytechnic Institute, at dpiexstudentforum.com. Live.
+- Ignite Lab: virtual training platform with an interactive 3D drill-lab module. In development.
+
+## Services
+
+- Agent-built web app: a complete web app (React / Vite frontend, Supabase database and login), delivered in about 7 to 14 business days.
+- In-app assistant with tools: an assistant panel for a product or team app that reads the app's data and runs safe actions. Rule-based where an LLM is not needed. Delivered in about 1 to 2 weeks.
+- LLM app with grounded RAG: search and question answering that answers only from the client's records, with sources and a "not in the records" fallback. Delivered in about 2 to 3 weeks.
+- AI-assisted dashboard and reporting: ongoing dashboards, reporting automation and assistants on top of client data (retainer).
+
+## Skills
+
+AI coding agents (Lovable, Claude Code, SKILL.md and AGENTS.md), prompt design, AI code review, in-app assistants, tool calling, RAG with Supabase, Groq LLM, Cloudflare Workers AI, Supabase Edge Functions, React / Vite, TypeScript, Supabase (Auth, RLS, Realtime), PWA and offline, Three.js, Chart.js, SQL and Python.
+
+## Clients
+
+Akij Resource, Anwar Group of Industries, Daffodil Family, Global Entrepreneurship Network (GEN), Biggani.org, DRILLAB, LearnTime, DPI Entrepreneurship Club.
+
+## Contact
+
+- Email: nexabir@gmail.com (typical response time under 4 hours)
+- LinkedIn: https://www.linkedin.com/in/md-abir-ul-islam
+- A 15-minute intro call can be booked from the site's contact section.
+- Mutual NDA available before any data is shared.

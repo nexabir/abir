@@ -1,11 +1,10 @@
-import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, Target, Settings, Award, ExternalLink, FolderGit2, BookOpen, Layers, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ProjectDemo, { hasDemo } from './ProjectDemo';
 import InteractiveArchitecture from './InteractiveArchitecture';
 
-const ProjectModal = ({ isOpen, onClose, project, theme }) => {
+const ProjectModal = ({ isOpen, onClose, project }) => {
   const navigate = useNavigate();
   if (!project) return null;
 

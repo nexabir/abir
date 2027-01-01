@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, Mail, Globe, ArrowUpRight, FolderGit2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Sun, Moon, Menu, X, Mail, ArrowUpRight, FolderGit2 } from 'lucide-react';
 
-const Layout = ({ children, theme, toggleTheme, config }) => {
+const Layout = ({ children, theme, toggleTheme }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

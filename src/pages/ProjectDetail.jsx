@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowLeft, Target, Settings, Award, CheckCircle, Play,
-  ExternalLink, FolderGit2, Code, Layers, BookOpen 
+  ExternalLink, FolderGit2, Layers, BookOpen 
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import Loader from '../components/Loader';

@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  Download, ArrowRight, Code, Link, ExternalLink, 
-  LayoutGrid, ListFilter, Sparkles, Eye, Play, ArrowUpRight, CheckCircle,
-  Mail, Calendar, Send, ShieldCheck, Clock, Zap, TrendingUp, Check,
-  Plus, Users, Target, Timer, BarChart3, Calculator, X,
-  HelpCircle, MessageSquareQuote, FolderGit2, BookOpen, Terminal, 
-  Search, Tag, Filter, Layers
+  Download, ArrowRight, Code, ExternalLink, 
+  LayoutGrid, ListFilter, Eye, Play, ArrowUpRight, CheckCircle,
+  Mail, Calendar, Send, ShieldCheck, Clock, Zap, TrendingUp,
+  Plus, Timer, BarChart3, Calculator, X,
+  FolderGit2, BookOpen, Terminal, 
+  Search
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { useNavigate } from 'react-router-dom';
