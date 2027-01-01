@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { useNavigate } from 'react-router-dom';
+import { CV } from '../data/cv';
 import Loader from '../components/Loader';
 import CompetencyRadar from '../components/CompetencyRadar';
 import ProjectModal from '../components/ProjectModal';
@@ -172,9 +173,9 @@ const Dashboard = ({ theme }) => {
   const navigate = useNavigate();
   const [siteData, setSiteData] = React.useState({
     hero: { 
-      badge: 'Agentic Application Developer',
-      title: 'I Build Working Apps with AI Agents', 
-      subtitle: 'I use AI coding agents and in-app assistants to ship real products: the Marketing ERP App, Drillab, DPIE Student Forum, MisAIAgent and Heart-Plus.', 
+      badge: 'Business Analyst · Agentic Application Developer',
+      title: 'I Build Working Apps with AI Agents',
+      subtitle: 'Business analyst with a mathematics background. I use AI coding agents and in-app assistants to ship real products: the Marketing ERP App, Drillab, DPIE Student Forum and Ignite Lab (in development).',
       intro: 'Agentic application development with AI coding agents, in-app assistants, LLM tools with RAG, and AI on the edge.',
       cv_url: 'CV of Md. Abir Ul Islam.pdf'
     },
@@ -537,6 +538,68 @@ const Dashboard = ({ theme }) => {
           </motion.div>
 
         </motion.div>
+      </section>
+
+      {/* 1b. EXPERIENCE & EDUCATION (from CV) */}
+      <section id="experience-section" style={{ paddingTop: '8rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '3rem', padding: '0 1rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.75rem' }}>
+            Experience &amp; Education
+          </h2>
+          <p style={{ color: 'var(--text-muted)', maxWidth: '680px', margin: '0 auto', lineHeight: 1.65 }}>
+            {CV.summary}
+          </p>
+          <p style={{ color: 'var(--text-muted)', marginTop: '0.75rem', fontSize: '0.9rem' }}>Based in Dhaka, Bangladesh · Remote and hybrid roles</p>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', maxWidth: '1100px', margin: '0 auto', padding: '0 1rem' }}>
+          {CV.experience.map((job) => (
+            <div key={`${job.role}-${job.org}`} style={{ border: '1px solid var(--border-color)', borderRadius: '16px', padding: '1.5rem', backdropFilter: 'blur(10px)' }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--accent)', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '0.5rem' }}>{job.period}</div>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.25rem 0' }}>{job.role}</h3>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '0 0 0.9rem 0' }}>
+                {job.org}{job.dept ? ` · ${job.dept}` : ''} · {job.location}
+              </p>
+              <ul style={{ paddingLeft: '1.1rem', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0, fontSize: '0.92rem' }}>
+                {job.points.map((point, i) => <li key={i} style={{ marginBottom: '0.45rem' }}>{point}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', maxWidth: '1100px', margin: '1.25rem auto 0', padding: '0 1rem' }}>
+          <div style={{ border: '1px solid var(--border-color)', borderRadius: '16px', padding: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.9rem 0' }}>Education</h3>
+            {CV.education.map((edu) => (
+              <div key={edu.degree} style={{ marginBottom: '0.8rem' }}>
+                <div style={{ color: 'var(--text-main)', fontWeight: 600, fontSize: '0.95rem' }}>{edu.degree}</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{edu.org} · {edu.year}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ border: '1px solid var(--border-color)', borderRadius: '16px', padding: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.9rem 0' }}>Certifications &amp; Awards</h3>
+            <ul style={{ paddingLeft: '1.1rem', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0, fontSize: '0.92rem' }}>
+              {[...CV.certifications, ...CV.awards].map((item) => <li key={item} style={{ marginBottom: '0.45rem' }}>{item}</li>)}
+            </ul>
+          </div>
+          <div style={{ border: '1px solid var(--border-color)', borderRadius: '16px', padding: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)', margin: '0 0 0.9rem 0' }}>Publication</h3>
+            <div style={{ color: 'var(--text-main)', fontWeight: 600, fontSize: '0.95rem' }}>{CV.publication.title}</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginTop: '0.35rem' }}>{CV.publication.venue} · {CV.publication.status}</div>
+          </div>
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+          <a
+            href="/CV%20of%20Md.%20Abir%20Ul%20Islam.pdf"
+            download
+            className="btn btn-primary"
+            style={{ padding: '0.8rem 1.8rem', fontSize: '0.95rem', borderRadius: '50px' }}
+          >
+            <Download size={16} /> Download full CV (PDF)
+          </a>
+        </div>
       </section>
 
       {/* 2. ABOUT & SKILLS */}

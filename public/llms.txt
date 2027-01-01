@@ -6,6 +6,15 @@ Site: https://nexabir.com/
 Sitemap: https://nexabir.com/sitemap.xml
 Work is remote, for clients in the US, UK and worldwide.
 
+## Experience
+
+- Strategic Planner, AKIJ Resource Ltd. (Marketing Department), Dhaka: Aug 2026 to present.
+- Business Analyst, Anwar Group & Industries (Head Office), Dhaka: Dec 2025 to Aug 2026.
+- Instructor, Daffodil Polytechnic Institute, Dhaka: Mar 2023 to Nov 2025.
+- Public Relations Officer, LearnTime, Rajshahi: Feb 2020 to Mar 2023.
+
+Education: Executive MBA in MIS, University of Dhaka (2026); MSc in Mathematics, University of Rajshahi (2021); BSc in Mathematics, University of Rajshahi (2020).
+
 ## Flagship apps
 
 - Marketing ERP App: single-file PWA for a marketing team (15 views, Supabase login with row-level security, live chat, KPI and revenue reports, and MAYA, a rule-based in-app assistant). Live.
