@@ -18,10 +18,10 @@ const OFFER_ICONS = ['Rocket', 'Bot', 'LayoutDashboard'];
 const FACT_ICONS = ['Briefcase', 'Award', 'GraduationCap', 'MapPin'];
 
 const PROCESS = [
-  { title: 'Set the goal', text: 'Define the problem, the data and the rules.' },
-  { title: 'Agent builds', text: 'AI coding agents write the code in small steps.' },
-  { title: 'I check each step', text: 'One check per step before moving on.' },
-  { title: 'Ship', text: 'A working app on a live URL, with source code.' },
+  { title: 'Understand', text: 'Study the business, its data and its goals.' },
+  { title: 'Plan', text: 'Set the KPIs, the scope and the strategy.' },
+  { title: 'Build with AI', text: 'AI agents build the system in small, checked steps.' },
+  { title: 'Deliver', text: 'A working system that helps the business grow.' },
 ];
 
 const Home = () => (
@@ -55,6 +55,12 @@ const Home = () => (
           </li>
         ))}
       </ol>
+    </section>
+
+    {/* Career objective */}
+    <section className="home-objective" aria-label="Career objective">
+      <span className="home-objective__label">Career objective</span>
+      <p>{PROFILE.objective}</p>
     </section>
 
     {/* Quick facts */}
@@ -103,10 +109,31 @@ const Home = () => (
       </div>
     </section>
 
+    {/* Skills */}
+    <section id="skills" className="home-section">
+      <h2>Skills</h2>
+      <div className="home-grid-2">
+        {SKILLS.map((group, i) => {
+          const Icon = ICONS[SKILL_ICONS[i]] || Code;
+          return (
+            <article key={group.group} className="home-card">
+              <div className="home-card__head">
+                <span className="home-card__icon"><Icon size={20} /></span>
+                <h3>{group.group}</h3>
+              </div>
+              <ul className="home-tags">
+                {group.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
     {/* Projects */}
     <section id="projects" className="home-section">
       <h2>Selected projects</h2>
-      <p className="home-lead">Live apps and dashboards. Each links to the running app or the source code.</p>
+      <p className="home-lead">Systems I built with AI agents for real businesses and communities. Each links to the running app or the source code.</p>
       <div className="home-grid-3">
         {PROJECTS.map((project) => {
           const Icon = ICONS[project.icon] || Layers;
@@ -141,27 +168,6 @@ const Home = () => (
                   </a>
                 )}
               </p>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-
-    {/* Skills */}
-    <section id="skills" className="home-section">
-      <h2>Skills</h2>
-      <div className="home-grid-2">
-        {SKILLS.map((group, i) => {
-          const Icon = ICONS[SKILL_ICONS[i]] || Code;
-          return (
-            <article key={group.group} className="home-card">
-              <div className="home-card__head">
-                <span className="home-card__icon"><Icon size={20} /></span>
-                <h3>{group.group}</h3>
-              </div>
-              <ul className="home-tags">
-                {group.items.map((item) => <li key={item}>{item}</li>)}
-              </ul>
             </article>
           );
         })}

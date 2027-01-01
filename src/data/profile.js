@@ -3,9 +3,11 @@
 
 export const PROFILE = {
   name: 'Md. Abir Ul Islam',
-  headline: 'Business Analyst and AI-Assisted App Builder',
+  headline: 'Analyst · Strategic Planner · AI Agent Builder',
   intro:
-    'I turn messy business data into dashboards and working apps, and I use AI coding agents to build and ship them faster. Currently a Strategic Planner at AKIJ Resource in Dhaka.',
+    'I analyse business problems, plan the strategy, and then use AI agents to build the systems that solve them: dashboards, apps and assistants that help a business grow.',
+  objective:
+    'To use AI agents to build complex analytics and business systems that turn a company’s data into clear decisions and measurable growth.',
   location: 'Dhaka, Bangladesh',
   availability: 'Open to remote and hybrid roles',
   email: 'nexabir@gmail.com',
@@ -94,15 +96,15 @@ export const SKILLS = [
     items: ['Requirements and UAT', 'JIRA', 'Business cases', 'Budgets and targets', 'Stakeholder coordination'],
   },
   {
-    group: 'AI and app building',
+    group: 'AI agent building',
     items: ['Claude Code', 'Lovable', 'OpenAI APIs', 'React and Vite', 'Supabase (auth, RLS, edge functions)', 'Git'],
   },
 ];
 
 export const OFFERS = [
   {
-    title: 'Agent-built web app',
-    text: 'A working web app with a database and login, built with AI coding agents under my direction and delivered with source code on your GitHub.',
+    title: 'AI-built web app',
+    text: 'A working web app with a database and login. I analyse the process, plan the features, and build it with AI agents, delivering source code on your GitHub.',
     time: '7 to 14 business days',
   },
   {
