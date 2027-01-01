@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, MapPin, Calendar, Briefcase } from 'lucide-react';
-import { CV } from '../data/cv';
 
 // Timeline runs from Jan 2020 to Jan 2027; a current role runs to the present.
 const TIMELINE_START = 2020 * 12;
@@ -13,6 +12,7 @@ const monthIndex = (ym) => {
 };
 
 const barStyle = (job) => {
+  if (!job.start) return { left: '0%', width: '0%' };
   const start = monthIndex(job.start);
   const end = job.end ? monthIndex(job.end) : TIMELINE_END;
   const total = TIMELINE_END - TIMELINE_START;
@@ -22,12 +22,13 @@ const barStyle = (job) => {
   };
 };
 
-const ExperienceExplorer = () => {
-  const jobs = CV.experience;
+const ExperienceExplorer = ({ jobs = [] }) => {
   const [active, setActive] = useState(0);
   const tabRefs = useRef([]);
-  const job = jobs[active];
-  const isCurrent = job.end === null;
+  if (!jobs.length) return null;
+  const index = Math.min(active, jobs.length - 1);
+  const job = jobs[index];
+  const isCurrent = !job.end;
 
   const select = (index) => {
     const next = (index + jobs.length) % jobs.length;
@@ -74,10 +75,10 @@ const ExperienceExplorer = () => {
                 type="button"
                 role="tab"
                 id={`exp-tab-${i}`}
-                aria-selected={i === active}
+                aria-selected={i === index}
                 aria-controls="exp-panel"
-                tabIndex={i === active ? 0 : -1}
-                className={`exp-tab${i === active ? ' is-active' : ''}`}
+                tabIndex={i === index ? 0 : -1}
+                className={`exp-tab${i === index ? ' is-active' : ''}`}
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => onKeyDown(e, i)}
               >
@@ -93,10 +94,10 @@ const ExperienceExplorer = () => {
 
         {/* Detail panel. The key re-mounts it so the entrance animation replays on each change. */}
         <div
-          key={active}
+          key={index}
           id="exp-panel"
           role="tabpanel"
-          aria-labelledby={`exp-tab-${active}`}
+          aria-labelledby={`exp-tab-${index}`}
           className="exp-panel"
         >
           <div className="exp-panel__top">
@@ -114,11 +115,11 @@ const ExperienceExplorer = () => {
           </ul>
 
           <div className="exp-nav">
-            <button type="button" className="exp-nav__btn" onClick={() => select(active - 1)} aria-label="Previous role">
+            <button type="button" className="exp-nav__btn" onClick={() => select(index - 1)} aria-label="Previous role">
               <ChevronLeft size={18} />
             </button>
-            <span className="exp-nav__count">{active + 1} of {jobs.length}</span>
-            <button type="button" className="exp-nav__btn" onClick={() => select(active + 1)} aria-label="Next role">
+            <span className="exp-nav__count">{index + 1} of {jobs.length}</span>
+            <button type="button" className="exp-nav__btn" onClick={() => select(index + 1)} aria-label="Next role">
               <ChevronRight size={18} />
             </button>
           </div>

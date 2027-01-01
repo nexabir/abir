@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Admin from './pages/Admin';
+import AdminBlogs from './pages/AdminBlogs';
 import Login from './pages/Login';
 import BlogPost from './pages/BlogPost';
 import ProjectDetail from './pages/ProjectDetail';
@@ -131,6 +132,16 @@ function App() {
             <ProtectedRoute theme={theme}>
               <div style={{ padding: '2rem' }}>
                 <Admin theme={theme} />
+              </div>
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/admin/blogs" 
+          element={
+            <ProtectedRoute theme={theme}>
+              <div style={{ padding: '2rem' }}>
+                <AdminBlogs theme={theme} />
               </div>
             </ProtectedRoute>
           } 

@@ -4,8 +4,7 @@ import {
   Search, Rocket, LayoutDashboard,
 } from 'lucide-react';
 import './Home.css';
-import { PROFILE, FACTS, PROJECTS, SKILLS, OFFERS, CLIENT_LOGOS } from '../data/profile';
-import { CV } from '../data/cv';
+import { useSiteContent } from '../lib/siteContent';
 import ExperienceExplorer from '../components/ExperienceExplorer';
 
 const ICONS = {
@@ -17,33 +16,52 @@ const SKILL_ICONS = ['Database', 'BarChart3', 'Briefcase', 'Bot'];
 const OFFER_ICONS = ['Rocket', 'Bot', 'LayoutDashboard'];
 const FACT_ICONS = ['Briefcase', 'Award', 'GraduationCap', 'MapPin'];
 
-const PROCESS = [
-  { title: 'Understand', text: 'Study the business, its data and its goals.' },
-  { title: 'Plan', text: 'Set the KPIs, the scope and the strategy.' },
-  { title: 'Build with AI', text: 'AI agents build the system in small, checked steps.' },
-  { title: 'Deliver', text: 'A working system that helps the business grow.' },
-];
+const Home = () => {
+  const c = useSiteContent();
+  const {
+    profile: PROFILE, facts: FACTS, process: PROCESS, skills: SKILLS, projects: PROJECTS,
+    offers: OFFERS, clients: CLIENT_LOGOS, experience, education, certifications, awards, publication,
+  } = c;
 
-const Home = () => (
+  return (
   <div className="home">
     {/* Hero */}
     <section id="top" className="home-hero">
-      <p className="home-eyebrow">
-        <MapPin size={14} /> {PROFILE.location} · {PROFILE.availability}
-      </p>
-      <h1>{PROFILE.name}</h1>
-      <p className="home-role">{PROFILE.headline}</p>
-      <p className="home-intro">{PROFILE.intro}</p>
-      <div className="home-actions">
-        <a className="home-btn home-btn--primary" href={PROFILE.cvPath} download>
-          <Download size={16} /> Download CV (PDF)
-        </a>
-        <a className="home-btn" href={`mailto:${PROFILE.email}`}>
-          <Mail size={16} /> Email me
-        </a>
-        <a className="home-btn" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
-          <ExternalLink size={16} /> LinkedIn
-        </a>
+      <div className="home-hero__grid">
+        <div className="home-hero__copy">
+          <p className="home-eyebrow">
+            <MapPin size={14} /> {PROFILE.location} · {PROFILE.availability}
+          </p>
+          <h1>{PROFILE.name}</h1>
+          <p className="home-role">{PROFILE.headline}</p>
+          <p className="home-intro">{PROFILE.intro}</p>
+          <div className="home-actions">
+            <a className="home-btn home-btn--primary" href={PROFILE.cvPath} download>
+              <Download size={16} /> Download CV (PDF)
+            </a>
+            <a className="home-btn" href={`mailto:${PROFILE.email}`}>
+              <Mail size={16} /> Email me
+            </a>
+            <a className="home-btn" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
+              <ExternalLink size={16} /> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <figure className="home-portrait" aria-label="Portrait of Md. Abir Ul Islam">
+          <div className="home-portrait__ring" aria-hidden="true" />
+          <div className="home-portrait__arch">
+            <img src={PROFILE.photo || '/assets/profile/abir.jpg'} alt="Md. Abir Ul Islam" />
+          </div>
+          <div className="home-portrait__roles" aria-hidden="true">
+            <span>Analyst</span>
+            <span>Strategic Planner</span>
+            <span>AI Agent Builder</span>
+          </div>
+          <figcaption className="home-portrait__badge">
+            <span className="home-portrait__dot" aria-hidden="true" /> Open to roles
+          </figcaption>
+        </figure>
       </div>
 
       <ol className="home-process" aria-label="How I build apps">
@@ -81,13 +99,13 @@ const Home = () => (
     <section id="experience" className="home-section">
       <h2>Experience</h2>
 
-      <ExperienceExplorer />
+      <ExperienceExplorer jobs={experience} />
 
       <div className="home-grid-3">
         <article className="home-card">
           <span className="home-card__icon"><GraduationCap size={20} /></span>
           <h3>Education</h3>
-          {CV.education.map((edu) => (
+          {education.map((edu) => (
             <p key={edu.degree} className="home-card__meta">
               <strong>{edu.degree}</strong><br />{edu.org} · {edu.year}
             </p>
@@ -97,14 +115,14 @@ const Home = () => (
           <span className="home-card__icon"><Award size={20} /></span>
           <h3>Certifications and awards</h3>
           <ul>
-            {[...CV.certifications, ...CV.awards].map((item) => <li key={item}>{item}</li>)}
+            {[...certifications, ...awards].map((item) => <li key={item}>{item}</li>)}
           </ul>
         </article>
         <article className="home-card">
           <span className="home-card__icon"><BookOpen size={20} /></span>
           <h3>Publication</h3>
-          <p><strong>{CV.publication.title}</strong></p>
-          <p className="home-card__meta">{CV.publication.venue} · {CV.publication.status}</p>
+          <p><strong>{publication.title}</strong></p>
+          <p className="home-card__meta">{publication.venue} · {publication.status}</p>
         </article>
       </div>
     </section>
@@ -197,7 +215,7 @@ const Home = () => (
         {CLIENT_LOGOS.map((client) => (
           <figure key={client.name} className="home-logos__item">
             <img
-              src={`/assets/clients/${encodeURIComponent(client.file)}`}
+              src={client.url || `/assets/clients/${encodeURIComponent(client.file)}`}
               alt={client.name}
               loading="lazy"
             />
@@ -223,6 +241,7 @@ const Home = () => (
       </div>
     </section>
   </div>
-);
+  );
+};
 
 export default Home;

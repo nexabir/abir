@@ -141,3 +141,10 @@ export const CLIENT_LOGOS = [
   { name: 'LearnTime', file: 'learntime.png' },
   { name: 'DPI Entrepreneurship Club', file: 'DPI-Entrepreneurship-Club.png' },
 ];
+
+export const PROCESS = [
+  { title: 'Understand', text: 'Study the business, its data and its goals.' },
+  { title: 'Plan', text: 'Set the KPIs, the scope and the strategy.' },
+  { title: 'Build with AI', text: 'AI agents build the system in small, checked steps.' },
+  { title: 'Deliver', text: 'A working system that helps the business grow.' },
+];

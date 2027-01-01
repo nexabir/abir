@@ -693,3 +693,195 @@
   color: var(--text-main);
   font-weight: 500;
 }
+
+/* Hero: two-column layout with portrait */
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.home-hero__copy .home-actions { justify-content: flex-start; }
+.home-hero__copy .home-eyebrow { justify-content: flex-start; }
+
+.home-portrait {
+  margin: 0;
+  position: relative;
+  width: min(240px, 100%);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+}
+
+.home-portrait__ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 200px 200px 28px 28px;
+  background: conic-gradient(from 200deg, var(--accent), #f59e0b, transparent 40%, var(--accent));
+  opacity: 0.85;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+}
+
+.home-portrait__arch {
+  position: absolute;
+  inset: 0;
+  border-radius: 170px 170px 24px 24px;
+  overflow: hidden;
+  background: var(--bg-panel);
+  box-shadow: 0 30px 60px -20px var(--accent-glow);
+}
+
+.home-portrait__arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.home-portrait__orbit {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  border: 1px dashed var(--border-color);
+  pointer-events: none;
+}
+
+.home-portrait__tag {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--accent);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -6px var(--accent-glow);
+}
+
+.home-portrait__tag--1 { transform: translate(-50%, -50%) rotate(0deg); }
+.home-portrait__tag--2 { top: 50%; left: 100%; transform: translate(-50%, -50%); }
+.home-portrait__tag--3 { top: 100%; left: 0; transform: translate(-50%, -50%); }
+
+.home-portrait__badge {
+  position: absolute;
+  right: -8px;
+  bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.home-portrait__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  animation: portrait-pulse 2s ease-out infinite;
+}
+
+@keyframes portrait-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+}
+
+@media (max-width: 860px) {
+  .home-hero__grid { grid-template-columns: 1fr; text-align: center; }
+  .home-hero__copy .home-actions,
+  .home-hero__copy .home-eyebrow { justify-content: center; }
+  .home-portrait { margin-top: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-portrait__dot { animation: none; }
+}
+
+/* Fade the studio backdrop into the page so the portrait sits in the dark theme */
+.home-portrait__arch::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, var(--bg-panel));
+  pointer-events: none;
+}
+
+.home-hero__grid { margin-bottom: 4.5rem; }
+
+/* Final portrait: simple circle with a thin ring and role chips below */
+.home-portrait {
+  width: 200px;
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.home-portrait__ring {
+  position: relative;
+  inset: auto;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(var(--accent), #f59e0b, var(--accent));
+  -webkit-mask: none;
+  mask: none;
+  order: 1;
+}
+
+.home-portrait__arch {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 192px;
+  height: 192px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.home-portrait__arch::after { display: none; }
+.home-portrait__arch img { object-position: center 25%; }
+
+.home-portrait__roles {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.home-portrait__roles span {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.home-portrait__badge {
+  order: 3;
+  position: static;
+}
+
+.home-portrait__arch { z-index: 1; }
