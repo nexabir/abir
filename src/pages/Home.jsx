@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { supabase } from '../lib/supabaseClient';
 import {
   Download, Mail, ExternalLink, MapPin, GraduationCap, Award, BookOpen, Briefcase,
   Bot, Cpu, Database, BarChart3, Code, Sparkles, Target, ShieldCheck, Layers,
@@ -16,8 +18,31 @@ const SKILL_ICONS = ['Database', 'BarChart3', 'Briefcase', 'Bot'];
 const OFFER_ICONS = ['Rocket', 'Bot', 'LayoutDashboard'];
 const FACT_ICONS = ['Briefcase', 'Award', 'GraduationCap', 'MapPin'];
 
+const formatDate = (ms) =>
+  new Date(Number(ms)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Latest posts from Supabase. The list stays empty when Supabase is unavailable.
+const useBlogPosts = () => {
+  const [posts, setPosts] = useState([]);
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    Promise.all([
+      supabase.from('blogs').select('id,title,snippet,image,timestamp').order('timestamp', { ascending: false }),
+      supabase.from('site_content').select('content').eq('id', 'blog_categories').maybeSingle(),
+    ]).then(([blogs, cats]) => {
+      if (!alive || blogs.error) return;
+      const map = cats.data?.content || {};
+      setPosts((blogs.data || []).map((p) => ({ ...p, category: map[String(p.id)] || 'Blog' })));
+    });
+    return () => { alive = false; };
+  }, []);
+  return posts;
+};
+
 const Home = () => {
   const c = useSiteContent();
+  const posts = useBlogPosts();
   const {
     profile: PROFILE, facts: FACTS, process: PROCESS, skills: SKILLS, projects: PROJECTS,
     offers: OFFERS, clients: CLIENT_LOGOS, experience, education, certifications, awards, publication,
@@ -222,6 +247,31 @@ const Home = () => {
           </figure>
         ))}
       </div>
+    </section>
+
+    {/* Blog */}
+    <section id="blog" className="home-section">
+      <h2>Blog</h2>
+      <p className="home-lead">Notes on analysis, strategy and building business systems with AI agents.</p>
+      {posts.length === 0 ? (
+        <p className="home-lead">New posts are on the way.</p>
+      ) : (
+        <div className="home-grid-3">
+          {posts.map((post) => (
+            <a key={post.id} className="home-card home-post" href={`/blog/${post.id}`}>
+              {post.image && (
+                <figure className="home-post__cover">
+                  <img src={post.image} alt={post.title} loading="lazy" />
+                </figure>
+              )}
+              <p className="home-card__period">{post.category} · {formatDate(post.timestamp)}</p>
+              <h3>{post.title}</h3>
+              <p>{post.snippet}</p>
+              <p className="home-card__links">Read the post →</p>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
 
     {/* Contact */}

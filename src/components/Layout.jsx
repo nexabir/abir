@@ -18,7 +18,7 @@ const Layout = ({ children, theme, toggleTheme }) => {
     { id: 'work', label: 'Work' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    
+    { id: 'blog', label: 'Blog' },
     { id: 'contact', label: 'Contact' },
   ];
 

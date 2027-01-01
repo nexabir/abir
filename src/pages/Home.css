@@ -885,3 +885,15 @@
 }
 
 .home-portrait__arch { z-index: 1; }
+
+/* Blog cards on the home page */
+.home-post { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.home-post:hover { border-color: var(--accent); }
+.home-post__cover {
+  margin: -1.35rem -1.35rem 1rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.home-post__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
