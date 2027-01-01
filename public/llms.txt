@@ -1,6 +1,6 @@
-# Md. Abir Ul Islam: Agentic Application Developer
+# Md. Abir Ul Islam: Analyst, Strategic Planner and AI Agent Builder
 
-> I build working web apps with AI coding agents (Lovable, Claude Code) and add in-app assistants and LLM search (grounded RAG) where they fit. I set the goal and the rules, direct the agent in small steps, check each result and ship the app.
+> I am an analyst and strategic planner. I use AI agents to build the analytics and business systems (dashboards, web apps and in-app assistants) that help businesses grow.
 
 Site: https://nexabir.com/
 Sitemap: https://nexabir.com/sitemap.xml
@@ -24,14 +24,14 @@ Education: Executive MBA in MIS, University of Dhaka (2026); MSc in Mathematics,
 
 ## Services
 
-- Agent-built web app: a complete web app (React / Vite frontend, Supabase database and login), delivered in about 7 to 14 business days.
+- AI-built web app: a complete web app (React / Vite frontend, Supabase database and login), delivered in about 7 to 14 business days.
 - In-app assistant with tools: an assistant panel for a product or team app that reads the app's data and runs safe actions. Rule-based where an LLM is not needed. Delivered in about 1 to 2 weeks.
 - LLM app with grounded RAG: search and question answering that answers only from the client's records, with sources and a "not in the records" fallback. Delivered in about 2 to 3 weeks.
 - AI-assisted dashboard and reporting: ongoing dashboards, reporting automation and assistants on top of client data (retainer).
 
 ## Skills
 
-AI coding agents (Lovable, Claude Code, SKILL.md and AGENTS.md), prompt design, AI code review, in-app assistants, tool calling, RAG with Supabase, Groq LLM, Cloudflare Workers AI, Supabase Edge Functions, React / Vite, TypeScript, Supabase (Auth, RLS, Realtime), PWA and offline, Three.js, Chart.js, SQL and Python.
+AI agent building (Claude Code, Lovable, SKILL.md and AGENTS.md), prompt design, AI code review, in-app assistants, tool calling, RAG with Supabase, Groq LLM, Cloudflare Workers AI, Supabase Edge Functions, React / Vite, TypeScript, Supabase (Auth, RLS, Realtime), PWA and offline, Three.js, Chart.js, SQL and Python.
 
 ## Clients
 

@@ -14,12 +14,12 @@ const Layout = ({ children, theme, toggleTheme }) => {
   }, []);
 
   const navItems = [
-    { id: 'about-section', label: 'About' },
-    { id: 'services-section', label: 'Services' },
-    { id: 'projects-section', label: 'Case Studies' },
-    { id: 'clients-section', label: 'Clients' },
-    { id: 'blog-section', label: 'Insights' },
-    { id: 'contact-section', label: 'Contact' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'work', label: 'Work' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    
+    { id: 'contact', label: 'Contact' },
   ];
 
   const scrollToSection = (id) => {

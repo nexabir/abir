@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
-import Dashboard from './pages/Dashboard';
+import Home from './pages/Home';
 import Admin from './pages/Admin';
+import AdminBlogs from './pages/AdminBlogs';
 import Login from './pages/Login';
 import BlogPost from './pages/BlogPost';
 import ProjectDetail from './pages/ProjectDetail';
@@ -116,7 +117,7 @@ function App() {
           path="/" 
           element={
             <Layout theme={theme} toggleTheme={toggleTheme} config={systemConfig}>
-              <Dashboard theme={theme} config={systemConfig} />
+              <Home />
             </Layout>
           } 
         />
@@ -131,6 +132,16 @@ function App() {
             <ProtectedRoute theme={theme}>
               <div style={{ padding: '2rem' }}>
                 <Admin theme={theme} />
+              </div>
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/admin/blogs" 
+          element={
+            <ProtectedRoute theme={theme}>
+              <div style={{ padding: '2rem' }}>
+                <AdminBlogs theme={theme} />
               </div>
             </ProtectedRoute>
           } 
