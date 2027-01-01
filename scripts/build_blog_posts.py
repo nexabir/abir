@@ -5,7 +5,7 @@ Run from the project root:
 
 Outputs:
     scripts/blog-posts.json        (posts to upload from the admin session)
-    public/assets/blog/*.svg       (cover images)
+    public/assets/blog/*.svg       (cover sources; render to PNG 1200x630 for the site)
 
 Figures inside the posts are illustrative examples, not measured results.
 """
@@ -474,7 +474,9 @@ def make_cover(slug, label, title):
     path = os.path.join(COVER_DIR, f'{slug}.svg')
     with open(path, 'w', encoding='utf-8') as f:
         f.write(svg)
-    return f'/assets/blog/{slug}.svg'
+    # Social platforms do not show SVG previews. Render the SVG to PNG (1200x630) with
+    # headless Edge and use the PNG; the SVG is kept as the editable source.
+    return f'/assets/blog/{slug}.png'
 
 
 def main():

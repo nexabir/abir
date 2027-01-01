@@ -9,6 +9,7 @@ import { supabase } from '../lib/supabaseClient';
 import Loader from '../components/Loader';
 import DOMPurify from 'dompurify';
 import { allBlogs as fallbackBlogs } from '../data/blogsData';
+import { usePageHead, absoluteUrl, SITE_URL } from '../lib/seo';
 
 const BlogPost = ({ theme }) => {
   const { id } = useParams();
@@ -44,7 +45,7 @@ const BlogPost = ({ theme }) => {
           const others = fallbackBlogs.filter(b => String(b.id) !== String(found.id)).slice(0, 3);
           setRelatedBlogs(others);
         } else {
-          navigate('/#blog-section');
+          navigate('/#blog');
         }
       } catch (err) {
         console.warn('BlogPost fetch failed, checking local data:', err.message);
@@ -54,7 +55,7 @@ const BlogPost = ({ theme }) => {
           const others = fallbackBlogs.filter(b => String(b.id) !== String(found.id)).slice(0, 3);
           setRelatedBlogs(others);
         } else {
-          navigate('/#blog-section');
+          navigate('/#blog');
         }
       } finally {
         setLoading(false);
@@ -73,6 +74,29 @@ const BlogPost = ({ theme }) => {
     }
   };
 
+  const postUrl = blog ? `${SITE_URL}/blog/${blog.id}` : undefined;
+  const postDescription = blog ? (blog.snippet || '').replace(/\s+/g, ' ').trim().slice(0, 160) : undefined;
+  const postImage = blog?.image ? absoluteUrl(blog.image) : undefined;
+  const postJsonLd = blog ? JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: blog.title,
+    description: postDescription,
+    image: postImage,
+    ...(blog.timestamp ? { datePublished: new Date(Number(blog.timestamp)).toISOString() } : {}),
+    author: { '@type': 'Person', name: 'Md. Abir Ul Islam', url: SITE_URL },
+    publisher: { '@type': 'Person', name: 'Md. Abir Ul Islam', url: SITE_URL },
+    mainEntityOfPage: postUrl,
+    url: postUrl,
+  }) : undefined;
+  usePageHead({
+    title: blog ? `${blog.title} | Md. Abir Ul Islam` : undefined,
+    description: postDescription,
+    image: postImage,
+    url: postUrl,
+    jsonLd: postJsonLd,
+  });
+
   if (loading) return <Loader theme={theme} />;
   if (!blog) return null;
 
@@ -81,7 +105,7 @@ const BlogPost = ({ theme }) => {
       <motion.button 
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
-        onClick={() => navigate('/#blog-section')}
+        onClick={() => navigate('/#blog')}
         className="btn"
         style={{ marginBottom: '3rem', borderRadius: '50px', padding: '0.6rem 1.5rem', gap: '10px' }}
       >
