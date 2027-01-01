@@ -6,7 +6,9 @@ import {
 import { supabase } from '../lib/supabaseClient';
 import {
   DEFAULT_CONTENT, fetchSiteContent, saveSiteContent, uploadSiteAsset,
+  fetchProjectPages, saveProjectPages,
 } from '../lib/siteContent';
+import { projectDetails, mergeProjectPages } from '../data/projectDetails';
 import './Admin.css';
 
 const SECTIONS = [
@@ -19,6 +21,7 @@ const SECTIONS = [
   { id: 'publication', label: 'Publication' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'project-pages', label: 'Project pages' },
   { id: 'offers', label: 'Work with me' },
   { id: 'clients', label: 'Client logos' },
 ];
@@ -93,7 +96,7 @@ const ListEditor = ({ items, onChange, blank, addLabel, titleOf, renderFields })
             </div>
           </div>
           <div className="adm-grid">
-            {renderFields(item, (values) => patch(i, values))}
+            {renderFields(item, (values) => patch(i, values), i)}
           </div>
         </div>
       ))}
@@ -300,19 +303,137 @@ const SectionBody = ({ id, c, setKey, setProfile, onUpload, uploading }) => {
   return null;
 };
 
+// Image field with a URL input and an upload button.
+const ImagePicker = ({ label, value, onChange, onUpload, uploading, uploadKey }) => (
+  <div className="adm-image">
+    <div className="adm-image__preview">
+      {value ? <img src={value} alt="" /> : <span>No image</span>}
+    </div>
+    <div className="adm-image__fields">
+      <Field label={`${label} URL`} value={value || ''} onChange={onChange} hint="Paste a link, or upload a file below." />
+      <label className="adm-btn">
+        {uploading === uploadKey ? <Loader2 size={16} className="adm-spin" /> : <Upload size={16} />}
+        {uploading === uploadKey ? 'Uploading…' : `Upload ${label.toLowerCase()}`}
+        <input type="file" accept="image/*" hidden disabled={!!uploading}
+          onChange={(e) => { const file = e.target.files[0]; e.target.value = ''; if (file) onUpload(file, uploadKey, onChange); }} />
+      </label>
+    </div>
+  </div>
+);
+
+const PAGE_BLANKS = {
+  components: { name: 'New component', tech: '', detail: '', image: '', imageAlt: '', imageNote: '' },
+  steps: { title: 'New step', text: '', image: '', imageAlt: '', imageNote: '' },
+  problems: { title: 'New problem', text: '', image: '', imageAlt: '', imageNote: '' },
+};
+
+const ProjectPagesEditor = ({ pages, pageId, setPageId, onChange, onUpload, uploading }) => {
+  const p = pages.find((item) => item.id === pageId) || pages[0];
+  if (!p) return null;
+  const set = (key, value) => onChange(p.id, { ...p, [key]: value });
+  const setEstimate = (key, value) => set('estimate', { ...p.estimate, [key]: value });
+
+  return (
+    <div className="adm-pages">
+      <div className="adm-pagetabs">
+        {pages.map((item) => (
+          <button key={item.id} type="button" className={item.id === p.id ? 'is-active' : ''} onClick={() => setPageId(item.id)}>
+            {item.title}
+          </button>
+        ))}
+      </div>
+      <p className="adm-hint">Changes go live after you press Save. Add an image to the hero, a component, a step or a problem to show it on the project page.</p>
+
+      <div className="adm-grid">
+        <Field label="Title" value={p.title} onChange={(v) => set('title', v)} />
+        <Field label="Category" value={p.category} onChange={(v) => set('category', v)} />
+        <Field label="Status" value={p.status} onChange={(v) => set('status', v)} placeholder="Live, In development, or leave empty" />
+        <Field label="Live link" value={p.live || ''} onChange={(v) => set('live', v)} />
+        <Field label="Code link" value={p.code || ''} onChange={(v) => set('code', v)} />
+        <Field label="Summary" multiline value={p.summary} onChange={(v) => set('summary', v)} />
+        <Field label="Overview" multiline value={p.intro} onChange={(v) => set('intro', v)} />
+        <Field label="How it was made" multiline value={p.buildMethod} onChange={(v) => set('buildMethod', v)} />
+        <Field label="Tech tags (one per line)" multiline value={linesOf(p.stack)} onChange={(v) => set('stack', listFromLines(v))} />
+      </div>
+
+      <ImagePicker label="Hero image" value={p.image} onChange={(v) => set('image', v)} uploadKey={`hero-${p.id}`} onUpload={onUpload} uploading={uploading} />
+      <div className="adm-grid">
+        <Field label="Hero image description" value={p.imageAlt || ''} onChange={(v) => set('imageAlt', v)} />
+        <Field label="Hero image note" value={p.imageNote || ''} onChange={(v) => set('imageNote', v)} placeholder="Uses synthetic demo data" />
+      </div>
+
+      <h3 className="adm-subhead">Components</h3>
+      <ListEditor items={p.components || []} onChange={(v) => set('components', v)} blank={PAGE_BLANKS.components} addLabel="Add component"
+        titleOf={(it) => it.name}
+        renderFields={(it, setItem, idx) => (
+          <>
+            <Field label="Name" value={it.name} onChange={(v) => setItem({ name: v })} />
+            <Field label="Tech" value={it.tech} onChange={(v) => setItem({ tech: v })} />
+            <Field label="Description" multiline value={it.detail} onChange={(v) => setItem({ detail: v })} />
+            <ImagePicker label="Image" value={it.image} onChange={(v) => setItem({ image: v })} uploadKey={`comp-${p.id}-${idx}`} onUpload={onUpload} uploading={uploading} />
+            <Field label="Image description" value={it.imageAlt || ''} onChange={(v) => setItem({ imageAlt: v })} />
+            <Field label="Image note" value={it.imageNote || ''} onChange={(v) => setItem({ imageNote: v })} />
+          </>
+        )} />
+
+      <h3 className="adm-subhead">How it was made (steps)</h3>
+      <ListEditor items={p.steps || []} onChange={(v) => set('steps', v)} blank={PAGE_BLANKS.steps} addLabel="Add step"
+        titleOf={(it) => it.title}
+        renderFields={(it, setItem, idx) => (
+          <>
+            <Field label="Title" value={it.title} onChange={(v) => setItem({ title: v })} />
+            <Field label="Text" multiline value={it.text} onChange={(v) => setItem({ text: v })} />
+            <ImagePicker label="Image" value={it.image} onChange={(v) => setItem({ image: v })} uploadKey={`step-${p.id}-${idx}`} onUpload={onUpload} uploading={uploading} />
+            <Field label="Image description" value={it.imageAlt || ''} onChange={(v) => setItem({ imageAlt: v })} />
+            <Field label="Image note" value={it.imageNote || ''} onChange={(v) => setItem({ imageNote: v })} />
+          </>
+        )} />
+
+      <h3 className="adm-subhead">Problems it solves</h3>
+      <ListEditor items={p.problems || []} onChange={(v) => set('problems', v)} blank={PAGE_BLANKS.problems} addLabel="Add problem"
+        titleOf={(it) => it.title}
+        renderFields={(it, setItem, idx) => (
+          <>
+            <Field label="Title" value={it.title} onChange={(v) => setItem({ title: v })} />
+            <Field label="Text" multiline value={it.text} onChange={(v) => setItem({ text: v })} />
+            <ImagePicker label="Image" value={it.image} onChange={(v) => setItem({ image: v })} uploadKey={`problem-${p.id}-${idx}`} onUpload={onUpload} uploading={uploading} />
+            <Field label="Image description" value={it.imageAlt || ''} onChange={(v) => setItem({ imageAlt: v })} />
+            <Field label="Image note" value={it.imageNote || ''} onChange={(v) => setItem({ imageNote: v })} />
+          </>
+        )} />
+
+      <h3 className="adm-subhead">Estimated cost and time</h3>
+      <div className="adm-grid">
+        <Field label="Estimated cost" value={p.estimate?.cost || ''} onChange={(v) => setEstimate('cost', v)} />
+        <Field label="Estimated time" value={p.estimate?.time || ''} onChange={(v) => setEstimate('time', v)} />
+        <Field label="Estimate note" multiline value={p.estimate?.note || ''} onChange={(v) => setEstimate('note', v)} />
+        <Field label="What the estimate includes (one per line)" multiline value={linesOf(p.estimate?.includes)} onChange={(v) => setEstimate('includes', listFromLines(v))} />
+      </div>
+    </div>
+  );
+};
+
 const Admin = () => {
   const [content, setContent] = useState(DEFAULT_CONTENT);
+  const [pages, setPages] = useState(projectDetails);
+  const [pageId, setPageId] = useState(projectDetails[0].id);
   const [active, setActive] = useState('profile');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [pagesSaving, setPagesSaving] = useState(false);
   const [uploading, setUploading] = useState(null);
   const [dirty, setDirty] = useState(false);
+  const [pagesDirty, setPagesDirty] = useState(false);
   const [status, setStatus] = useState(null);
 
   useEffect(() => {
     let alive = true;
-    fetchSiteContent()
-      .then((c) => { if (alive) setContent(c); })
+    Promise.all([fetchSiteContent(), fetchProjectPages()])
+      .then(([c, savedPages]) => {
+        if (!alive) return;
+        setContent(c);
+        setPages(mergeProjectPages(savedPages));
+      })
       .catch((e) => { if (alive) setStatus({ type: 'error', text: `Could not load content: ${e.message}` }); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
@@ -347,6 +468,53 @@ const Admin = () => {
     if (!window.confirm('Reset every section to the built-in defaults? Nothing is saved until you press Save.')) return;
     setContent(DEFAULT_CONTENT);
     setDirty(true);
+  };
+
+  const changePage = (id, next) => {
+    setPages((list) => list.map((item) => (item.id === id ? next : item)));
+    setPagesDirty(true);
+  };
+
+  const savePages = async () => {
+    setPagesSaving(true);
+    setStatus(null);
+    const cleaned = clean(pages);
+    const map = Object.fromEntries(cleaned.map((p) => [p.id, p]));
+    try {
+      await saveProjectPages(map);
+      setPages(cleaned);
+      setPagesDirty(false);
+      setStatus({ type: 'ok', text: 'Saved. The project pages now show these changes.' });
+    } catch (e) {
+      setStatus({ type: 'error', text: `Save failed: ${e.message}` });
+    } finally {
+      setPagesSaving(false);
+    }
+  };
+
+  const resetPage = () => {
+    const base = projectDetails.find((item) => item.id === pageId);
+    if (!base) return;
+    if (!window.confirm(`Reset "${base.title}" to the built-in content? Nothing is saved until you press Save.`)) return;
+    setPages((list) => list.map((item) => (item.id === pageId ? base : item)));
+    setPagesDirty(true);
+  };
+
+  const uploadImage = async (file, kind, apply) => {
+    setUploading(kind);
+    setStatus(null);
+    try {
+      const url = await uploadSiteAsset(file, 'projects');
+      apply(url);
+      setStatus({ type: 'ok', text: 'Image uploaded. Press Save to publish it.' });
+    } catch (e) {
+      setStatus({
+        type: 'error',
+        text: `Upload failed: ${e.message}. Run scripts/site_content_setup.sql once in Supabase, then try again.`,
+      });
+    } finally {
+      setUploading(null);
+    }
   };
 
   const upload = async (file, kind) => {
@@ -404,21 +572,43 @@ const Admin = () => {
           <section className="adm-main">
             <div className="adm-main__head">
               <h2>{current.label}</h2>
-              <span className={dirty ? 'adm-dirty' : 'adm-clean'}>{dirty ? 'Unsaved changes' : 'All changes saved'}</span>
+              {active === 'project-pages' ? (
+                <span className={pagesDirty ? 'adm-dirty' : 'adm-clean'}>{pagesDirty ? 'Unsaved changes' : 'All changes saved'}</span>
+              ) : (
+                <span className={dirty ? 'adm-dirty' : 'adm-clean'}>{dirty ? 'Unsaved changes' : 'All changes saved'}</span>
+              )}
             </div>
 
-            <SectionBody id={current.id} c={content} setKey={setKey} setProfile={setProfile}
-              onUpload={upload} uploading={uploading} />
+            {active === 'project-pages' ? (
+              <>
+                <ProjectPagesEditor pages={pages} pageId={pageId} setPageId={setPageId} onChange={changePage}
+                  onUpload={uploadImage} uploading={uploading} />
+                <div className="adm-savebar">
+                  <button type="button" className="adm-btn adm-btn--ghost" onClick={resetPage}>
+                    <RotateCcw size={16} /> Reset this page
+                  </button>
+                  <button type="button" className="adm-btn adm-btn--primary" onClick={savePages} disabled={pagesSaving || !pagesDirty}>
+                    {pagesSaving ? <Loader2 size={16} className="adm-spin" /> : <Save size={16} />}
+                    {pagesSaving ? 'Saving…' : 'Save project pages'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <SectionBody id={current.id} c={content} setKey={setKey} setProfile={setProfile}
+                  onUpload={upload} uploading={uploading} />
 
-            <div className="adm-savebar">
-              <button type="button" className="adm-btn adm-btn--ghost" onClick={resetDefaults}>
-                <RotateCcw size={16} /> Reset to defaults
-              </button>
-              <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={saving || !dirty}>
-                {saving ? <Loader2 size={16} className="adm-spin" /> : <Save size={16} />}
-                {saving ? 'Saving…' : 'Save changes'}
-              </button>
-            </div>
+                <div className="adm-savebar">
+                  <button type="button" className="adm-btn adm-btn--ghost" onClick={resetDefaults}>
+                    <RotateCcw size={16} /> Reset to defaults
+                  </button>
+                  <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={saving || !dirty}>
+                    {saving ? <Loader2 size={16} className="adm-spin" /> : <Save size={16} />}
+                    {saving ? 'Saving…' : 'Save changes'}
+                  </button>
+                </div>
+              </>
+            )}
           </section>
         </div>
       )}

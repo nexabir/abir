@@ -10,7 +10,7 @@ Run the steps below when you:
 
 - add, edit or delete a blog post
 - change the home page text (in the admin, or in the code)
-- change a project page (`src/data/projectDetails.js`)
+- change a project page (in the admin under Project pages, or in `src/data/projectDetails.js`)
 - change visible text or layout in the code
 
 You do not need to regenerate for changes to the admin, the Supabase settings, or code that does not change what a visitor sees.

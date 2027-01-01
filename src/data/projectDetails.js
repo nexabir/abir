@@ -302,3 +302,21 @@ export const projectDetails = [
 // Finds the project page for a home project card, by id or by title.
 export const detailForProject = (project) =>
   projectDetails.find((item) => item.id === project.id || item.title === project.title);
+
+// Saved pages from the admin override the built-in pages. A missing field keeps its default.
+export const mergeProjectPages = (saved) => {
+  const savedPages = saved && typeof saved === 'object' ? saved : {};
+  return projectDetails.map((base) => {
+    const own = savedPages[base.id];
+    if (!own || typeof own !== 'object') return base;
+    return {
+      ...base,
+      ...own,
+      estimate: { ...base.estimate, ...(own.estimate || {}) },
+      components: Array.isArray(own.components) ? own.components : base.components,
+      steps: Array.isArray(own.steps) ? own.steps : base.steps,
+      problems: Array.isArray(own.problems) ? own.problems : base.problems,
+      stack: Array.isArray(own.stack) ? own.stack : base.stack,
+    };
+  });
+};
