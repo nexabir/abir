@@ -16,13 +16,11 @@ const ADMIN_EMAIL = String(import.meta.env.VITE_ADMIN_EMAIL || '').trim().toLowe
 
 const ProtectedRoute = ({ children, theme }) => {
   const [session, setSession] = useState(null);
-  const [checking, setChecking] = useState(true);
+  // No Supabase client means there is nothing to check, so start as not checking.
+  const [checking, setChecking] = useState(Boolean(supabase));
 
   useEffect(() => {
-    if (!supabase) {
-      setChecking(false);
-      return;
-    }
+    if (!supabase) return;
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);

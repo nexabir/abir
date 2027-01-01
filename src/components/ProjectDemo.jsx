@@ -3,8 +3,6 @@ import { Send, Check, X, Search, RotateCcw, Bot } from 'lucide-react';
 
 // Small hands-on demos for the flagship apps.
 // Every demo uses SAMPLE DATA. It shows the flow of the real app, not live records.
-const DEMO_IDS = ['marketing-erp-app', 'drillab', 'dpiex-student-forum', 'ignite-lab'];
-export const hasDemo = (id) => DEMO_IDS.includes(id);
 
 const tag = {
   display: 'inline-flex', alignItems: 'center', gap: '6px',

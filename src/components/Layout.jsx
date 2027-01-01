@@ -25,7 +25,7 @@ const Layout = ({ children, theme, toggleTheme }) => {
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
     if (window.location.pathname !== '/') {
-      window.location.href = `/#${id}`;
+      window.location.assign(`/#${id}`);
       return;
     }
     const el = document.getElementById(id);

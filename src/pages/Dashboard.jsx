@@ -15,7 +15,7 @@ import Loader from '../components/Loader';
 import CompetencyRadar from '../components/CompetencyRadar';
 import ProjectModal from '../components/ProjectModal';
 import InteractiveArchitecture from '../components/InteractiveArchitecture';
-import { hasDemo } from '../components/ProjectDemo';
+import { hasDemo } from '../data/demos';
 import { allProjects, projectCategories } from '../data/projectsData';
 import { allBlogs } from '../data/blogsData';
 

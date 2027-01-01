@@ -2,6 +2,12 @@ import React, { useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
+// Deterministic value in [0, 1) for a given seed (classic sine hash).
+const seededRandom = (seed) => {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+
 const ParticleNetwork = ({ theme, config }) => {
   const pointsRef = useRef();
   const { viewport } = useThree();
@@ -31,10 +37,11 @@ const ParticleNetwork = ({ theme, config }) => {
     const color = new THREE.Color(theme === 'dark' ? '#eab308' : '#800000');
     
     for (let i = 0; i < particleCount; i++) {
-      // Scatter in a wide volume
-      const x = (Math.random() - 0.5) * 40;
-      const y = (Math.random() - 0.5) * 40;
-      const z = (Math.random() - 0.5) * 20;
+      // Scatter in a wide volume. Positions come from a fixed pseudo-random
+      // function of the index, so this stays pure during render.
+      const x = (seededRandom(i * 3) - 0.5) * 40;
+      const y = (seededRandom(i * 3 + 1) - 0.5) * 40;
+      const z = (seededRandom(i * 3 + 2) - 0.5) * 20;
       
       pos[i * 3] = x;
       pos[i * 3 + 1] = y;

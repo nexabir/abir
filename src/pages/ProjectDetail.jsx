@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import Loader from '../components/Loader';
-import ProjectDemo, { hasDemo } from '../components/ProjectDemo';
+import ProjectDemo from '../components/ProjectDemo';
+import { hasDemo } from '../data/demos';
 import InteractiveArchitecture from '../components/InteractiveArchitecture';
 import { allProjects as fallbackProjects } from '../data/projectsData';
 

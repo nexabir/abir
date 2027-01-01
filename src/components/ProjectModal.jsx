@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, Target, Settings, Award, ExternalLink, FolderGit2, BookOpen, Layers, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import ProjectDemo, { hasDemo } from './ProjectDemo';
+import ProjectDemo from './ProjectDemo';
+import { hasDemo } from '../data/demos';
 import InteractiveArchitecture from './InteractiveArchitecture';
 
 const ProjectModal = ({ isOpen, onClose, project }) => {

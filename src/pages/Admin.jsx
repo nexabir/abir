@@ -152,8 +152,10 @@ const defaultClients = [
 
 const Admin = () => {
   const [activeTab, setActiveTab] = useState('blogs');
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(false);
+  // Without Supabase, show the bundled sample posts straight away (no setState in the mount effect).
+  const [blogs, setBlogs] = useState(() => (supabase ? [] : allBlogs));
+  // Starts true: the data is loaded on mount, so the first render shows the loader.
+  const [loading, setLoading] = useState(true);
   const [editingBlog, setEditingBlog] = useState(null);
   const [showEditor, setShowEditor] = useState(false);
 
@@ -192,11 +194,9 @@ const Admin = () => {
 
   const fetchAllData = async () => {
     if (!supabase) {
-      setBlogs(allBlogs);
       alert('Supabase is not connected. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
       return;
     }
-    setLoading(true);
     await Promise.all([
       fetchBlogs(),
       fetchSiteContent()
@@ -258,7 +258,6 @@ const Admin = () => {
 
 
   const fetchBlogs = async () => {
-    setLoading(true);
     const { data, error } = await supabase
       .from('blogs')
       .select('*')
@@ -357,12 +356,16 @@ const Admin = () => {
       delete nextMap[String(id)];
       const { error: catError } = await saveBlogCategories(nextMap);
       if (catError) alert('Post deleted, but the category row did not update: ' + catError.message);
+      setLoading(true);
       fetchBlogs();
     }
   };
 
   // Load everything once on mount. fetchAllData is recreated each render, so it is left out of the deps on purpose.
   useEffect(() => {
+    // fetchAllData only sets state after its awaited requests, so the cascading-render
+    // concern does not apply here. The rule cannot see that, hence the disable below.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchAllData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
